@@ -37,7 +37,7 @@ Text-like formats (JSON, SQL, HTML, CSV, logs) compress strongly before encrypti
 
 ## Quick start
 
-Install the engine from npm (requires a valid commercial license for production):
+Install from npm and activate your commercial license:
 
 ```bash
 npm install stickcode
