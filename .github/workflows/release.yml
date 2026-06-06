@@ -1,0 +1,45 @@
+name: GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve release notes
+        id: notes
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          FILE="docs/releases/${TAG}.md"
+          if [ -f "$FILE" ]; then
+            echo "body_path=$FILE" >> "$GITHUB_OUTPUT"
+            echo "Using $FILE"
+          else
+            VER="${TAG#v}"
+            FILE="docs/releases/v${VER}.md"
+            if [ -f "$FILE" ]; then
+              echo "body_path=$FILE" >> "$GITHUB_OUTPUT"
+              echo "Using $FILE"
+            else
+              echo "body_path=CHANGELOG.md" >> "$GITHUB_OUTPUT"
+              echo "Fallback to CHANGELOG.md"
+            fi
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: StickCode ${{ github.ref_name }}
+          body_path: ${{ steps.notes.outputs.body_path }}
+          draft: false
+          prerelease: false
+          generate_release_notes: false

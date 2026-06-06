@@ -1,0 +1,147 @@
+# StickCode
+
+[![Latest release](https://img.shields.io/github/v/release/ygalbrami/stickcode?label=release)](https://github.com/ygalbrami/stickcode/releases/latest)
+[![npm](https://img.shields.io/npm/v/stickcode?label=npm)](https://www.npmjs.com/package/stickcode)
+
+**StickCode** is a commercial Node.js compression and encryption engine. It combines Brotli, AES-256-GCM, integrity verification, and streaming into one API — for JSON exports, SQL dumps, logs, backups, and binary assets.
+
+> **This repository is a product showcase.**  
+> It contains documentation, examples, benchmark reports, and release history.  
+> **The engine source code is proprietary** and is distributed under a [commercial license](LICENSE.md) via npm after purchase.
+
+---
+
+## What you get
+
+| Included here | Distributed via npm (licensed) |
+|---------------|--------------------------------|
+| Documentation & API reference | Obfuscated runtime (`stickcode-native`, CLI, license module) |
+| Runnable examples | Prebuilt native addon + fallback compile |
+| Benchmark reports | Production builds with integrity signing |
+| Changelog & third-party notices | RSA license activation & device binding |
+
+---
+
+## Features
+
+- **One-call encrypt / decrypt** for buffers and files
+- **AES-256-GCM** authenticated encryption
+- **Native C++ pipeline** (Brotli + preprocess + AES) via N-API
+- **Streaming** for large and binary files without loading everything into memory
+- **Commercial licensing** with RSA signatures and device activation
+- **CLI** (`stick enc` / `stick dec`) for files on disk
+
+Text-like formats (JSON, SQL, HTML, CSV, logs) compress strongly before encryption. Already-compressed formats (JPEG, MP4, ZIP, PDF, SQLite) are encrypted with minimal size overhead.
+
+---
+
+## Quick start
+
+Install the engine from npm (requires a valid commercial license for production):
+
+```bash
+npm install stickcode
+```
+
+```javascript
+const crypto = require('crypto');
+const stickcode = require('stickcode-native');
+
+const key = crypto.createHash('sha256').update('my-secret-passphrase').digest();
+const packed = stickcode.encrypt(Buffer.from('{"hello":"world"}'), key, { quality: 6 });
+const plain = stickcode.decrypt(packed, key);
+```
+
+CLI:
+
+```bash
+npx stick enc report.json
+npx stick dec report.json.scnp
+```
+
+Licensed deployments — no raw key in app code:
+
+```javascript
+await stickcode.init(licenseJson);
+const packed = stickcode.encrypt(data, { quality: 6 });
+```
+
+See [docs/installation.md](docs/installation.md) and [docs/api.md](docs/api.md).
+
+---
+
+## Examples
+
+```bash
+npm install
+node examples/buffer-text.js
+node examples/stream-file.js
+```
+
+| Example | Use case |
+|---------|----------|
+| [buffer-text.js](examples/buffer-text.js) | JSON, SQL, HTML — in-memory buffers |
+| [stream-file.js](examples/stream-file.js) | Large / binary files via streams |
+| [compress-only.js](examples/compress-only.js) | Brotli without AES |
+| [custom-key.js](examples/custom-key.js) | Passphrase / env-based keys |
+| [csv-transpose.js](examples/csv-transpose.js) | CSV preprocessing for better compression |
+| [license-init.js](examples/license-init.js) | Commercial license + `init()` |
+
+---
+
+## Documentation
+
+| Doc | Description |
+|-----|-------------|
+| [installation.md](docs/installation.md) | npm install, license setup, CLI |
+| [api.md](docs/api.md) | Buffer API, streaming, options |
+| [benchmarks.md](docs/benchmarks.md) | Performance methodology & results |
+
+---
+
+## Benchmarks (summary)
+
+Streaming text corpus (~100 KB synthetic JSONL), quality 6, median of runs:
+
+| Pipeline | Output | Saved | Pack time |
+|----------|--------|-------|-----------|
+| Brotli only | 15.4 KB | 84.6% | 18.6 ms |
+| Manual Brotli + AES-GCM stream | 15.5 KB | 84.5% | 7.0 ms |
+| **StickCode stream** | 15.5 KB | 84.5% | **5.5 ms** |
+
+Full tables: [benchmark/benchmark-results.md](benchmark/benchmark-results.md).
+
+---
+
+## Requirements
+
+- **Node.js** 18+
+- **Commercial license** for production (evaluation examples may use dev keys where documented)
+
+---
+
+## License
+
+StickCode is **proprietary software**. See [LICENSE.md](LICENSE.md).  
+Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+**Purchase & support:** contact the vendor for licensing.  
+**Issues:** [github.com/ygalbrami/stickcode/issues](https://github.com/ygalbrami/stickcode/issues)
+
+---
+
+## Releases
+
+| Version | GitHub | npm |
+|---------|--------|-----|
+| **6.0.2** (latest) | [v6.0.2](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.2) | `npm install stickcode@6.0.2` |
+
+GitHub **Releases** track documentation and milestone versions. The runtime engine is distributed on **npm** under a commercial license.
+
+Full history: [CHANGELOG.md](CHANGELOG.md) · [all releases](https://github.com/ygalbrami/stickcode/releases)
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).

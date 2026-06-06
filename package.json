@@ -1,0 +1,19 @@
+{
+  "name": "stickcode-showcase",
+  "version": "6.0.2",
+  "private": true,
+  "description": "StickCode public documentation, examples, and benchmarks (engine via npm)",
+  "scripts": {
+    "example:buffer": "node examples/buffer-text.js",
+    "example:stream": "node examples/stream-file.js",
+    "example:compress": "node examples/compress-only.js",
+    "example:key": "node examples/custom-key.js",
+    "example:csv": "node examples/csv-transpose.js"
+  },
+  "dependencies": {
+    "stickcode": "^6.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

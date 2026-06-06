@@ -1,0 +1,36 @@
+# Third-Party Notices
+
+**StickCode itself is proprietary software** (see [LICENSE.md](LICENSE.md)).  
+The notices below apply only to components embedded or linked in the distributed npm package, not to StickCode as a whole.
+
+---
+
+## Brotli
+
+StickCode bundles and links against the [Brotli](https://github.com/google/brotli) compression library (Google / Brotli Authors).
+
+Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Source: https://github.com/google/brotli
+
+---
+
+## OpenSSL (AES-GCM)
+
+The native addon may link against **OpenSSL** for AES-256-GCM. OpenSSL 3.x is licensed under the Apache License 2.0. See your system's OpenSSL installation for the applicable license text.
+
+---
+
+## Node.js ecosystem (runtime)
+
+Published package runtime dependency:
+
+- **node-gyp-build** — prebuild loader (MIT)
+
+Development tooling (not shipped to end users) may include additional packages listed in the vendor's private build environment.
