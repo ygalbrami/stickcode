@@ -11,7 +11,8 @@ Engine source code is **not** in this GitHub repository.
 |-------------|-------|
 | Node.js | 18 or newer |
 | Commercial license | Required for production |
-| Compiler | Usually **not** needed — prebuilt binaries ship in `prebuilds/` |
+| Compiler | Usually **not** needed on **macOS x64** (prebuild bundled). **Linux** and other platforms compile from source unless a matching prebuild exists |
+| Linux build deps | `build-essential`, `libssl-dev` (Debian/Ubuntu) when compiling from source |
 
 ---
 
@@ -33,15 +34,35 @@ npx stick --help
 
 ## Commercial license setup
 
-1. Obtain a signed license JSON from the vendor.
-2. Initialize once in your application:
+The vendor delivers a **`*.lic`** file (JSON with RSA `payload` + `signature`), e.g. `LIC-2026-HDKLS_FreeNbuy.lic`.
+
+### Where to place the license
+
+StickCode auto-finds **any `.lic`** file in:
+
+| Priority | Folder |
+|----------|----------|
+| 1 | `STICKCODE_LICENSE_FILE` or `--license <path>` |
+| 2 | `./` (cwd) |
+| 3 | `~/.config/stickcode/` |
+| 4 | `~/.stickcode/` |
+| 5 | `/etc/stickcode/` |
+
+If **multiple** `.lic` files exist, use `--license` or name one `license.lic`.
+
+```bash
+sudo mkdir -p /etc/stickcode
+sudo cp LIC-2026-HDKLS_FreeNbuy.lic /etc/stickcode/
+```
+
+Add `*.lic` to `.gitignore` in project directories.
+
+### Application code
 
 ```javascript
-const fs = require('fs');
 const stickcode = require('stickcode-native');
 
-const license = JSON.parse(fs.readFileSync('./license.json', 'utf8'));
-await stickcode.init(license);
+await stickcode.initFromFile(); // single *.lic auto-detected
 ```
 
 3. Encrypt / decrypt **without** passing a raw key:
@@ -55,18 +76,69 @@ const plain = stickcode.decrypt(packed);
 
 | Variable | Purpose |
 |----------|---------|
-| `STICKCODE_LICENSE_FILE` | Path to license JSON (CLI) |
+| `STICKCODE_LICENSE_FILE` | Path to `license.lic` (overrides auto-search) |
 | `STICK_KEY` | Passphrase for dev / key-based mode (not for licensed production) |
 
 ### CLI with license
 
 ```bash
-export STICKCODE_LICENSE_FILE=/path/to/license.json
+# license.lic in cwd or /etc/stickcode/ — auto-detected:
 npx stick enc data.json
-npx stick dec data.json.scnp
+
+# Explicit path:
+npx stick enc data.json --license /etc/stickcode/license.lic
 ```
 
+Activation state is stored in `node_modules/stickcode/.device_registry` after the first successful run (not in `license.lic`). There is no project-level `node/` folder — only `node_modules/stickcode/`. Use `ls -la node_modules/stickcode/` to see the hidden file.
+
+### Device limit exceeded
+
+This error comes from the **activation server**: another machine is still registered for your `licenseId`. Remove it in the StickCode License Dashboard (License → Remove device), then run stickcode again **with internet**. A missing `.device_registry` on a new install is normal — you still need a free server slot.
+
+```bash
+# Optional: clear local cache if this machine had activated before
+rm -f node_modules/stickcode/.device_registry
+npx stick enc data.json --license ./your-license.lic
+```
+
+**Security (6.0.5+):** the CLI has **no default encryption key**. Use `--license` / `STICKCODE_LICENSE_FILE` in production, or `--key` for development only.
+
 See [examples/license-init.js](../examples/license-init.js).
+
+---
+
+## Updating StickCode
+
+After a new npm release, customers update with standard npm commands.
+
+### package.json (recommended)
+
+```json
+{
+  "dependencies": {
+    "stickcode": "^6.0.14"
+  }
+}
+```
+
+Use **`^`** so `npm update stickcode` installs compatible 6.x releases without editing `package.json`.
+
+### Commands
+
+```bash
+npm update stickcode    # update StickCode only
+npm update              # update all dependencies
+npm list stickcode      # verify installed version
+```
+
+### Do not pin exact versions
+
+| Dependency | `npm update` works? |
+|------------|---------------------|
+| `"stickcode": "^6.0.14"` | Yes |
+| `"stickcode": "6.0.14"` | No — locked until you change package.json |
+
+License (`.lic`), device registry, and existing `.scnp` archives remain valid after update within 6.x.
 
 ---
 
@@ -110,7 +182,9 @@ Examples use `require('stickcode-native')` from the installed package.
 
 | Issue | Action |
 |-------|--------|
-| Native module not found | Ensure Node 18+; check OS/arch prebuild availability |
+| Native module not found | Ensure Node 18+; on **Linux** run `sudo apt install build-essential libssl-dev` then reinstall |
+| Compile errors (`std::string`, OpenSSL path) | Upgrade to **stickcode@6.0.3+**; install `libssl-dev` |
+| CLI asks for license or key | **6.0.5+** — pass `--license`, set `STICKCODE_LICENSE_FILE`, or use `--key` |
 | License / activation error | Verify license file signature and network access for first activation |
 | `process.exit(1)` after editing installed files | Published JS is integrity-signed — reinstall from npm |
 

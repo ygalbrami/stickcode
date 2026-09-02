@@ -37,33 +37,27 @@ Text-like formats (JSON, SQL, HTML, CSV, logs) compress strongly before encrypti
 
 ## Quick start
 
-Install from npm and activate your commercial license:
+Install from npm and place your commercial `*.lic` file in the project folder:
 
 ```bash
 npm install stickcode
 ```
 
 ```javascript
-const crypto = require('crypto');
 const stickcode = require('stickcode-native');
 
-const key = crypto.createHash('sha256').update('my-secret-passphrase').digest();
-const packed = stickcode.encrypt(Buffer.from('{"hello":"world"}'), key, { quality: 6 });
-const plain = stickcode.decrypt(packed, key);
+await stickcode.initFromFile(); // auto-finds the *.lic in this folder
+const packed = stickcode.encrypt(Buffer.from('{"hello":"world"}'), { quality: 6 });
+const plain = stickcode.decrypt(packed);
 ```
+
+No raw key ever appears in application code — the AES key is derived from your activated license. **Published npm builds require a commercial license**: passing a raw 32-byte key to `encrypt()`/`decrypt()` is disabled outside of development source builds.
 
 CLI:
 
 ```bash
 npx stick enc report.json
 npx stick dec report.json.scnp
-```
-
-Licensed deployments — no raw key in app code:
-
-```javascript
-await stickcode.init(licenseJson);
-const packed = stickcode.encrypt(data, { quality: 6 });
 ```
 
 See [docs/installation.md](docs/installation.md) and [docs/api.md](docs/api.md).
@@ -134,7 +128,8 @@ Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 | Version | GitHub | npm |
 |---------|--------|-----|
-| **6.0.2** (latest) | [v6.0.2](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.2) | `npm install stickcode@6.0.2` |
+| **6.0.5** (latest) | [v6.0.5](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.5) | `npm install stickcode@6.0.5` |
+| 6.0.2 | [v6.0.2](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.2) | `npm install stickcode@6.0.2` |
 
 GitHub **Releases** track documentation and milestone versions. The runtime engine is distributed on **npm** under a commercial license.
 

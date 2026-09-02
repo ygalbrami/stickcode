@@ -7,6 +7,20 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [6.0.5] — 2026
+
+### Security
+- Removed CLI default passphrase — `--license` or `--key` required
+- License AES key via HKDF-SHA256 from activation token (not `SHA256(licenseId + salt)`)
+- Removed `STICKCODE_SKIP_INTEGRITY` bypass on published builds
+- npm tarball no longer ships C/C++ sources or build tooling
+
+### Changed
+- CLI: `--license` flag and `STICKCODE_LICENSE_FILE` for production use
+- Smaller published package (prebuilds + runtime JS only)
+
+---
+
 ## [6.0.2] — 2026
 
 ### Added
