@@ -1,6 +1,6 @@
 {
   "name": "stickcode-showcase",
-  "version": "6.0.2",
+  "version": "6.0.18",
   "private": true,
   "description": "StickCode public documentation, examples, and benchmarks (engine via npm)",
   "scripts": {

@@ -7,6 +7,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [6.0.18] — 2026
+
+Security and reliability hardening release. No breaking changes.
+
+### Security
+- Capped CSV/TSV transpose-grid reconstruction on decode to a conservative bound derived from the existing decompression size limit, preventing a small malicious/corrupted input from forcing reconstruction of hundreds of millions of auxiliary objects
+- Bounded the tokenizer's substitution phase to the same input-size window its pattern-scan phase already used, closing a CPU-cost mismatch (inputs above the threshold compress normally, without tokenization, rather than being rejected)
+- Applied write-to-temp-then-rename protection to the CLI's remaining file-writing paths (buffer encrypt, buffer decrypt, stream encrypt) — stream decrypt already had it; an existing destination now survives byte-for-byte on failure across all of them
+
+### Added
+- `decryptFile(sourcePath, destPath, options?)` — atomic, path-based file-to-file decryption; recommended over `pipeDecrypt()`/`createDecryptStream()` when writing to a real file destination
+- Documented decompression/tokenizer limits (256 MiB buffer API, 8 GiB streaming API, 256 KiB tokenizer input) and that `compressOnly`/`encodePipeline`/`decodePipeline` provide no integrity guarantee
+
+Full notes: [docs/releases/v6.0.18.md](docs/releases/v6.0.18.md). Versions 6.0.6–6.0.17 were incremental npm releases between 6.0.5 below and this consolidation.
+
+---
+
 ## [6.0.5] — 2026
 
 ### Security
@@ -80,6 +97,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Internal and legacy releases preceded the public npm package. Contact the vendor for migration notes from pre-4.x deployments.
 
+[6.0.18]: https://github.com/ygalbrami/stickcode/releases/tag/v6.0.18
+[6.0.5]: https://github.com/ygalbrami/stickcode/releases/tag/v6.0.5
 [6.0.2]: https://github.com/ygalbrami/stickcode/releases/tag/v6.0.2
 [6.0.0]: https://github.com/ygalbrami/stickcode/releases/tag/v6.0.0
 [5.0.0]: https://github.com/ygalbrami/stickcode/releases/tag/v5.0.0
