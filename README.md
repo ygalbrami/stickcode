@@ -6,8 +6,8 @@
 **StickCode** is a commercial Node.js compression and encryption engine. It combines Brotli, AES-256-GCM, integrity verification, and streaming into one API — for JSON exports, SQL dumps, logs, backups, and binary assets.
 
 > **This repository is a product showcase.**  
-> It contains documentation, examples, benchmark reports, and release history.  
-> **The engine source code is proprietary** and is distributed under a [commercial license](LICENSE.md) via npm after purchase.
+> It contains documentation, examples, benchmark reports, release history, and the [obfuscated runtime build](dist/) for transparency.  
+> **The readable engine source code is proprietary** and is distributed under a [commercial license](LICENSE.md) via npm after purchase — it is not published here in any form.
 
 ---
 
@@ -15,10 +15,12 @@
 
 | Included here | Distributed via npm (licensed) |
 |---------------|--------------------------------|
-| Documentation & API reference | Obfuscated runtime (`stickcode-native`, CLI, license module) |
-| Runnable examples | Prebuilt native addon + fallback compile |
-| Benchmark reports | Production builds with integrity signing |
-| Changelog & third-party notices | RSA license activation & device binding |
+| Documentation & API reference | Prebuilt native addon + compile fallback |
+| Runnable examples | RSA license activation & device binding |
+| Benchmark reports | The same obfuscated runtime, installable and ready to run |
+| [Obfuscated runtime](dist/) — for inspection, not standalone use | Readable engine source (`src/`, `c/`) — proprietary, npm-only |
+
+The [`dist/`](dist/) folder holds the exact obfuscated, integrity-signed JS files shipped in the current npm release — for transparency into what actually runs, without exposing the proprietary source.
 
 ---
 
