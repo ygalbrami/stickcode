@@ -5,7 +5,7 @@
  * Run: node examples/csv-transpose.js
  */
 
-const stickcode = require('stickcode-native');
+const stickcode = require('stickcode');
 
 const csv = [
   'id,name,region,amount',

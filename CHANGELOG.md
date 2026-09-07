@@ -7,6 +7,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [6.0.19] — 2026
+
+Maintenance release: device-binding flexibility and documentation accuracy. No breaking changes.
+
+### Added
+- `STICKCODE_MACHINE_ID` environment variable — overrides the default `hostname + platform + arch` device identity used for license activation. Useful in environments where the OS hostname isn't stable across restarts (e.g. an unpinned Docker container), where every restart would otherwise look like a new device to the activation server and consume another slot from the license's `maxDevices`.
+
+### Fixed
+- Activation's connectivity pre-check now resolves the actual activation server's hostname instead of an unrelated third party, so a network that blocks that third party but can still reach the activation server no longer fails activation with a misleading "no internet" error.
+- README's version-compatibility statement now correctly scopes the "existing `.scnp` files decrypt without re-encryption" guarantee to **6.0.5 and later** — licensed-mode key derivation changed at 6.0.5 (see that entry below), so it never applied to 6.0.0–6.0.4.
+
+### Documentation
+- Environment variables table now documents `STICKCODE_DEVICE_REGISTRY` (previously undocumented) alongside the new `STICKCODE_MACHINE_ID`.
+
+---
+
 ## [6.0.18] — 2026
 
 Security and reliability hardening release. No breaking changes.

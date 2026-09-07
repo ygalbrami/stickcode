@@ -8,7 +8,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const stickcode = require('stickcode-native');
+const stickcode = require('stickcode');
 
 const inputPath = path.resolve(process.argv[2] || path.join(__dirname, 'fixtures', 'sample.json'));
 const outputScnp = inputPath + '.scnp';

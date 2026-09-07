@@ -130,7 +130,8 @@ Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 | Version | GitHub | npm |
 |---------|--------|-----|
-| **6.0.18** (latest) | [v6.0.18](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.18) | `npm install stickcode@6.0.18` |
+| **6.0.19** (latest) | [v6.0.19](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.19) | `npm install stickcode@6.0.19` |
+| 6.0.18 | [v6.0.18](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.18) | `npm install stickcode@6.0.18` |
 | 6.0.5 | [v6.0.5](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.5) | `npm install stickcode@6.0.5` |
 | 6.0.2 | [v6.0.2](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.2) | `npm install stickcode@6.0.2` |
 

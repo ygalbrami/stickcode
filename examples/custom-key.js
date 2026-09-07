@@ -8,7 +8,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const stickcode = require('stickcode-native');
+const stickcode = require('stickcode');
 
 function deriveKey(passphrase) {
   return crypto.createHash('sha256').update(passphrase).digest();

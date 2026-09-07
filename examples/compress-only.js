@@ -7,7 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const stickcode = require('stickcode-native');
+const stickcode = require('stickcode');
 
 const fixture = path.join(__dirname, 'fixtures', 'sample.json');
 const input = fs.readFileSync(fixture);

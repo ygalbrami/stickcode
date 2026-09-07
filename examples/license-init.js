@@ -5,7 +5,7 @@
  * Auto-finds license.lic — see docs/installation.md
  */
 
-const stickcode = require('stickcode-native');
+const stickcode = require('stickcode');
 
 async function main() {
   const licensePath = await stickcode.initFromFile();

@@ -9,7 +9,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const stickcode = require('stickcode-native');
+const stickcode = require('stickcode');
 
 const fixture = path.join(__dirname, 'fixtures', 'sample.json');
 const key = crypto.createHash('sha256').update('stickcode-example-key').digest();

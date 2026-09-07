@@ -1,6 +1,6 @@
-# Obfuscated runtime (`stickcode@6.0.18`)
+# Obfuscated runtime (`stickcode@6.0.19`)
 
-These are the **exact obfuscated, integrity-signed files** shipped inside `stickcode@6.0.18` on npm — byte-for-byte the same as what `npm install stickcode` downloads. They are published here for transparency: you can inspect precisely what code runs, without the readable engine source (which stays proprietary).
+These are the **exact obfuscated, integrity-signed files** shipped inside `stickcode@6.0.19` on npm — byte-for-byte the same as what `npm install stickcode` downloads. They are published here for transparency: you can inspect precisely what code runs, without the readable engine source (which stays proprietary).
 
 | File | What it is |
 |------|-----------|
@@ -25,8 +25,8 @@ See the [examples](../examples) for runnable code against the installed package,
 ## Verifying this matches npm
 
 ```bash
-npm pack stickcode@6.0.18
-tar -xzf stickcode-6.0.18.tgz
+npm pack stickcode@6.0.19
+tar -xzf stickcode-6.0.19.tgz
 diff package/stick.js dist/stick.js
 diff package/stickcode-native.js dist/stickcode-native.js
 diff package/stickcode-stream.js dist/stickcode-stream.js

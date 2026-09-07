@@ -11,7 +11,7 @@
     "example:csv": "node examples/csv-transpose.js"
   },
   "dependencies": {
-    "stickcode": "^6.0.18"
+    "stickcode": "^6.0.19"
   },
   "engines": {
     "node": ">=18"
