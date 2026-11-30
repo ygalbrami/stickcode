@@ -5,7 +5,7 @@
 
 **StickCode** is a commercial Node.js compression and encryption engine. It combines Brotli, AES-256-GCM, integrity verification, and streaming into one API — for JSON exports, SQL dumps, logs, backups, and binary assets.
 
-> **Two products, two distribution channels.** The **Node.js engine** (`stickcode` on npm) and the **iOS SDK** (binary release assets,
+> **Two products, multiple distribution channels.** The **Node.js engine** (`stickcode` on npm), the **iOS SDK** and the **Android SDK** (binary release assets,
 > see [ios/README.md](ios/README.md)) are versioned and installed separately; the iOS SDK is a **stable release (6.1.0)**.
 >
 > **This repository is a product showcase.**
@@ -27,14 +27,18 @@ The [`dist/`](dist/) folder holds the exact obfuscated, integrity-signed JS file
 
 ---
 
-## iOS SDK
+## Mobile SDKs
+
+### iOS
 
 Binary-only SDK for iOS 13+ (device arm64; simulator arm64/x86_64) via **Swift Package Manager** or **CocoaPods**, with a
 Swift API (`import StickCode`), an Objective-C/C module (`@import StickCodeCore;`), an optional Keychain key vault and a privacy
 manifest. Installation, checksums and the known limitations are in **[ios/README.md](ios/README.md)**. The binaries are attached to
 the GitHub Release `v6.1.0` (not stored in git); the implementation source stays proprietary.
 
-**Mobile examples:** [examples/mobile/](examples/mobile/) — [Swift Package Manager](examples/mobile/ios-swiftpm/), [CocoaPods](examples/mobile/ios-cocoapods/) (Swift + Objective-C) and an Android [placeholder](examples/mobile/android/) (no public Android artifact yet).
+**Android 6.1.0:** the verified release AAR is available as [`StickCode-6.1.0.aar`](https://github.com/ygalbrami/stickcode/releases/download/v6.1.0/StickCode-6.1.0.aar). It contains JNI and the shared SC2 engine for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`; all tested native segments are 16KB-aligned. Add the AAR as a local Gradle dependency and enable `jniLibs` packaging for the included ABI folders. The Android Java API is under `com.stickcode.core`.
+
+**Mobile examples:** [examples/mobile/](examples/mobile/) — [Swift Package Manager](examples/mobile/ios-swiftpm/), [CocoaPods](examples/mobile/ios-cocoapods/) (Swift + Objective-C) and the Android integration materials.
 
 **Two separate version streams:** Node.js package `stickcode` on npm = `6.0.19` ([`VERSION`](VERSION)); iOS SDK = `6.1.0` ([`ios/VERSION`](ios/VERSION), tag `v6.1.0`). The Node examples in [examples/](examples/) do not apply to mobile.
 

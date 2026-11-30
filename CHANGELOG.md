@@ -7,7 +7,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [6.1.0] — iOS SDK, 2026
+## [6.1.0] — Mobile SDKs, 2026
 
 iOS SDK only; the Node.js package `stickcode` on npm stays at 6.0.19 (separate version stream, see `ios/VERSION`).
 
@@ -15,8 +15,8 @@ iOS SDK only; the Node.js package `stickcode` on npm stays at 6.0.19 (separate v
 - **iOS SDK 6.1.0** — binary-only Swift Package / CocoaPods distribution (`StickCode`, `StickCodeCore`, `StickCodeKeychain`; iOS 13+, device arm64,
   simulator arm64 + x86_64); see [ios/README.md](ios/README.md). Binaries are GitHub Release assets of tag `v6.1.0` (checksummed in `ios/SHA256SUMS`).
   API/ABI-identical to `6.1.0-beta.1` (same header, exports and Swift interfaces); the C core was rebuilt from the pinned OpenSSL 3.5.9 and Brotli 1.2.1 sources, and the CocoaPods bundle now also ships the third-party notices and licence texts.
-- **Mobile examples** ([examples/mobile/](examples/mobile/)): iOS Swift Package Manager and CocoaPods (Swift + Objective-C), plus an Android placeholder
-  (no public Android artifact yet).
+- **Android SDK 6.1.0** — verified AAR release asset for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`, with JNI, Java API and 16KB-aligned native segments. Physical-device instrumentation passed 20/20 on the validation device.
+- **Mobile examples** ([examples/mobile/](examples/mobile/)): iOS Swift Package Manager and CocoaPods (Swift + Objective-C), plus Android integration materials.
 
 ### Known limitations
 - The independent cryptographic review is pending and SC2 is not fully frozen; stored blobs may need migration if the format changes ([ios/README.md#limitations](ios/README.md#limitations)).
