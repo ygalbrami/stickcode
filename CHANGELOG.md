@@ -1,20 +1,31 @@
 # Changelog
 
-All notable product releases of StickCode.  
+All notable product releases of StickCode.
 The engine is distributed on npm as `stickcode`; this file tracks customer-facing changes.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]
+## [6.1.0] — iOS SDK, 2026
+
+iOS SDK only; the Node.js package `stickcode` on npm stays at 6.0.19 (separate version stream, see `ios/VERSION`).
 
 ### Added
-- **Mobile examples** ([examples/mobile/](examples/mobile/)): iOS Swift Package Manager and CocoaPods (Swift + Objective-C) examples for the iOS SDK `6.1.0-beta.1`, plus an Android placeholder (no public Android artifact yet). Documentation only; no SDK change, no new tag.
-- **iOS SDK `6.1.0-beta.1` (pre-release, not yet published):** binary-only Swift Package / CocoaPods distribution
-  (`StickCode`, `StickCodeCore`, `StickCodeKeychain`; iOS 13+, device arm64, simulator arm64 + x86_64) described in
-  [ios/README.md](ios/README.md). Binaries are GitHub Release assets of tag `v6.1.0-beta.1` (checksummed in `ios/SHA256SUMS`);
-  this repository carries only podspecs, `Package.swift`, public headers, the privacy manifest and docs. Independent of the npm package.
+- **iOS SDK 6.1.0** — binary-only Swift Package / CocoaPods distribution (`StickCode`, `StickCodeCore`, `StickCodeKeychain`; iOS 13+, device arm64,
+  simulator arm64 + x86_64); see [ios/README.md](ios/README.md). Binaries are GitHub Release assets of tag `v6.1.0` (checksummed in `ios/SHA256SUMS`).
+  API/ABI-identical to `6.1.0-beta.1` (same header, exports and Swift interfaces); the C core was rebuilt from the pinned OpenSSL 3.5.9 and Brotli 1.2.1 sources, and the CocoaPods bundle now also ships the third-party notices and licence texts.
+- **Mobile examples** ([examples/mobile/](examples/mobile/)): iOS Swift Package Manager and CocoaPods (Swift + Objective-C), plus an Android placeholder
+  (no public Android artifact yet).
+
+### Known limitations
+- The independent cryptographic review is pending and SC2 is not fully frozen; stored blobs may need migration if the format changes ([ios/README.md#limitations](ios/README.md#limitations)).
+
+---
+
+## [6.1.0-beta.1] — iOS SDK pre-release, 2026
+
+First public iOS pre-release (tag `v6.1.0-beta.1`): binary-only SwiftPM/CocoaPods distribution and examples. Same public API/ABI as 6.1.0.
 
 ---
 

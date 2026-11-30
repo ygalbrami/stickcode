@@ -1,16 +1,16 @@
 # iOS example — Swift Package Manager
 
-StickCode iOS SDK **`6.1.0-beta.1`** (pre-release) · iOS 13+ · Swift 5.5+ · binary-only SDK from the
-[GitHub Release `v6.1.0-beta.1`](https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0-beta.1).
+StickCode iOS SDK **`6.1.0`** · iOS 13+ · Swift 5.5+ · binary-only SDK from the
+[GitHub Release `v6.1.0`](https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0).
 
 ## Add the SDK to your own app
-Xcode → *File ▸ Add Package Dependencies…* → `https://github.com/ygalbrami/stickcode` → **Exact Version** `6.1.0-beta.1`
+Xcode → *File ▸ Add Package Dependencies…* → `https://github.com/ygalbrami/stickcode` → **Exact Version** `6.1.0`
 → add the products **StickCode** (and optionally **StickCodeKeychain**) to your app target. Or in a `Package.swift`:
 ```swift
-.package(url: "https://github.com/ygalbrami/stickcode", exact: "6.1.0-beta.1")
+.package(url: "https://github.com/ygalbrami/stickcode", exact: "6.1.0")
 ```
-Use *Exact* (a pre-release version is not matched by ranges such as `from:`). The `exact:` label needs `// swift-tools-version:5.6`
-(Xcode 13.3+); with older tools write `.package(url: "https://github.com/ygalbrami/stickcode", .exact("6.1.0-beta.1"))`.
+Pin the version with *Exact* (or `from: "6.1.0"`). The `exact:` label needs `// swift-tools-version:5.6`
+(Xcode 13.3+); with older tools write `.package(url: "https://github.com/ygalbrami/stickcode", .exact("6.1.0"))`.
 
 ## Run the example
 [`Sources/StickCodeExample/StickCodeExample.swift`](Sources/StickCodeExample/StickCodeExample.swift) exposes
@@ -40,7 +40,7 @@ The Keychain part needs a **signed app** with a keychain entitlement; in an unsi
 
 ## Verify what you downloaded
 ```bash
-curl -LO https://github.com/ygalbrami/stickcode/releases/download/v6.1.0-beta.1/SHA256SUMS
-curl -LO https://github.com/ygalbrami/stickcode/releases/download/v6.1.0-beta.1/StickCode.xcframework.zip
+curl -LO https://github.com/ygalbrami/stickcode/releases/download/v6.1.0/SHA256SUMS
+curl -LO https://github.com/ygalbrami/stickcode/releases/download/v6.1.0/StickCode.xcframework.zip
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```

@@ -1,28 +1,28 @@
-# StickCode for iOS — binary SDK (pre-release)
+# StickCode for iOS — binary SDK
 
-**Version `6.1.0-beta.1` · iOS 13.0+ · device `arm64`, simulator `arm64` + `x86_64` · Swift 5.5+ and Objective-C**
+**Version `6.1.0` · iOS 13.0+ · device `arm64`, simulator `arm64` + `x86_64` · Swift 5.5+ and Objective-C**
 
-> **Pre-release.** The core has **not** had an independent cryptographic review and its header still says "NOT PRODUCTION".
-> Evaluate and integrate internally; do not ship it to end users yet. See [LICENSE.md](../LICENSE.md) for the terms.
+> **Release 6.1.0** of the iOS SDK (C ABI version 1). Read [Limitations](#limitations) and [Licensing](#licensing-and-third-party-components)
+> before shipping: **the independent cryptographic review is pending, and the SC2 format is not fully frozen.**
 
 This folder is the **public distribution metadata** of the iOS SDK: podspecs, SwiftPM manifest (at the repository root),
 public headers, privacy manifest and checksums. The compiled SDK is attached to the GitHub Release
-[`v6.1.0-beta.1`](https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0-beta.1) (binary-only; the implementation source is
+[`v6.1.0`](https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0) (binary-only; the implementation source is
 proprietary and is not published). It is independent of the Node.js package `stickcode` on npm.
 
 | Release asset | Used by |
 |---|---|
-| `StickCode-ios-6.1.0-beta.1.zip` | CocoaPods (`StickCode`, `StickCodeKeychain`) |
+| `StickCode-ios-6.1.0.zip` | CocoaPods (`StickCode`, `StickCodeKeychain`) |
 | `StickCodeCore.xcframework.zip`, `StickCode.xcframework.zip`, `StickCodeKeychain.xcframework.zip` | Swift Package Manager |
 | `SHA256SUMS` | integrity of every file in the XCFrameworks and of every zip |
 
 ## Install
 
 ### Swift Package Manager
-Xcode → *File ▸ Add Package Dependencies…* → `https://github.com/ygalbrami/stickcode` → *Exact Version* `6.1.0-beta.1`, or:
+Xcode → *File ▸ Add Package Dependencies…* → `https://github.com/ygalbrami/stickcode` → *Exact Version* `6.1.0`, or:
 ```swift
-.package(url: "https://github.com/ygalbrami/stickcode", exact: "6.1.0-beta.1")
-// (exact: needs swift-tools-version 5.6+; older tools: .exact("6.1.0-beta.1"))
+.package(url: "https://github.com/ygalbrami/stickcode", exact: "6.1.0")
+// (exact: needs swift-tools-version 5.6+; older tools: .exact("6.1.0"))
 // target dependencies:
 .product(name: "StickCode", package: "stickcode"),
 .product(name: "StickCodeKeychain", package: "stickcode")   // optional Keychain key vault
@@ -34,11 +34,11 @@ Until the pods are on CocoaPods Trunk, point at the podspecs of the tag:
 platform :ios, '13.0'
 target 'MyApp' do
   use_frameworks! :linkage => :static   # plain use_frameworks! and no use_frameworks! also work
-  pod 'StickCode',         :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0-beta.1/ios/StickCode.podspec'
-  pod 'StickCodeKeychain', :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0-beta.1/ios/StickCodeKeychain.podspec'
+  pod 'StickCode',         :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0/ios/StickCode.podspec'
+  pod 'StickCodeKeychain', :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0/ios/StickCodeKeychain.podspec'
 end
 ```
-After a Trunk release this becomes `pod 'StickCode', '6.1.0-beta.1'`.
+After a Trunk release this becomes `pod 'StickCode', '6.1.0'`.
 
 ## Use
 ```swift
@@ -61,13 +61,13 @@ Complete, consumer-facing examples (public API only) live in [`examples/mobile/`
 [CocoaPods](../examples/mobile/ios-cocoapods/) (`Podfile`, Swift, Objective-C). Android: [placeholder](../examples/mobile/android/), no public artifact yet.
 
 ## Version streams
-This SDK: `6.1.0-beta.1` (this folder's [`VERSION`](VERSION), tag `v6.1.0-beta.1`). Node.js package `stickcode` on npm: `6.0.19`
+This SDK: `6.1.0` (this folder's [`VERSION`](VERSION), tag `v6.1.0`). Node.js package `stickcode` on npm: `6.0.19`
 (repository [`VERSION`](../VERSION)). They are released independently.
 
 ## Links
-Release: https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0-beta.1 ·
-assets: `https://github.com/ygalbrami/stickcode/releases/download/v6.1.0-beta.1/<asset>` ·
-podspecs: `https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0-beta.1/ios/StickCode.podspec` and `…/StickCodeKeychain.podspec`.
+Release: https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0 ·
+assets: `https://github.com/ygalbrami/stickcode/releases/download/v6.1.0/<asset>` ·
+podspecs: `https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0/ios/StickCode.podspec` and `…/StickCodeKeychain.podspec`.
 
 ## Verify the download
 ```bash
@@ -76,7 +76,32 @@ swift package compute-checksum StickCodeCore.xcframework.zip     # equals the ch
 ```
 `Package.swift` pins the SwiftPM checksums and `ios/*.podspec` pin the bundle `sha256`.
 
+## Limitations
+- **Independent cryptographic review: pending.** No third-party security review of the core has been performed.
+- **SC2 is not fully frozen.** The SC2 container format is specified but not yet frozen (an open item concerns the bound on the compressed size
+  checked before authentication). Blobs you store today may need migration if the format changes in a later release; do not assume
+  indefinite compatibility until a release states that SC2 is frozen. The public header `sc.h` carries the same status note.
+- Platforms: iOS 13+, device `arm64`, simulator `arm64` + `x86_64`. No Mac Catalyst, macOS, tvOS, watchOS or `armv7`; no bitcode.
+- A true "before first unlock" Keychain read cannot be tested from an app; the vault uses `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`.
+- Android: no public artifact yet (see [examples/mobile/android](../examples/mobile/android/)).
+
+## Build provenance
+The C core is built from pinned, hash-verified sources: **OpenSSL 3.5.9** (`openssl-3.5.9.tar.gz`, SHA-256
+`603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a`) and **Brotli 1.2.1**, as static libraries with only the 11 `sc_*` functions exported.
+Two independent builds from that source produce bit-identical libraries, and the release assets are bit-reproducible (`SHA256SUMS`).
+
+## Privacy manifest
+Every framework ships `PrivacyInfo.xcprivacy`: no tracking, no tracking domains, no collected data. The static OpenSSL objects reference
+`stat`/`fstat`/`lstat` (file-timestamp APIs), so one required-reason entry is declared (category `NSPrivacyAccessedAPICategoryFileTimestamp`,
+reason `C617.1`, files inside the app container). The SDK itself never reads timestamps of any file: OpenSSL configuration loading is disabled,
+and the engine, DSO, module and apps components are not built; only AES-256-GCM, HKDF/HMAC and the system RNG are used.
+
+## Licensing and third-party components
+The SDK is proprietary; see [LICENSE.md](../LICENSE.md). The binaries statically contain **OpenSSL 3.5.9** (Apache-2.0) and **Brotli 1.2.1** (MIT):
+their notices and licence texts are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) and [`licenses/`](licenses/), and are also shipped
+inside `StickCode-ios-6.1.0.zip` (the CocoaPods bundle).
+
 ## What is (and is not) in this folder
-`StickCode.podspec`, `StickCodeKeychain.podspec`, `include/` (public `sc.h` + module map), `PrivacyInfo.xcprivacy`,
-`SHA256SUMS`, `VERSION`. No implementation source, no OpenSSL/Brotli source, no keys, profiles, logs or build output.
+`StickCode.podspec`, `StickCodeKeychain.podspec`, `include/` (public `sc.h` + module map), `licenses/` (third-party licence texts),
+`PrivacyInfo.xcprivacy`, `SHA256SUMS`, `VERSION`. No implementation source, no OpenSSL/Brotli source, no keys, profiles, logs or build output.
 Third-party components linked into the binary (OpenSSL 3.5.9, Brotli 1.2.1): see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
