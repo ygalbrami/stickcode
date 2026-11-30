@@ -14,7 +14,7 @@ iOS SDK only; the Node.js package `stickcode` on npm stays at 6.0.19 (separate v
 ### Added
 - **iOS SDK 6.1.0** — binary-only Swift Package / CocoaPods distribution (`StickCode`, `StickCodeCore`, `StickCodeKeychain`; iOS 13+, device arm64,
   simulator arm64 + x86_64); see [ios/README.md](ios/README.md). Binaries are GitHub Release assets of tag `v6.1.0` (checksummed in `ios/SHA256SUMS`).
-  Binary- and interface-identical to `6.1.0-beta.1`; the CocoaPods bundle now also ships the third-party notices and licence texts.
+  API/ABI-identical to `6.1.0-beta.1` (same header, exports and Swift interfaces); the C core was rebuilt from the pinned OpenSSL 3.5.9 and Brotli 1.2.1 sources, and the CocoaPods bundle now also ships the third-party notices and licence texts.
 - **Mobile examples** ([examples/mobile/](examples/mobile/)): iOS Swift Package Manager and CocoaPods (Swift + Objective-C), plus an Android placeholder
   (no public Android artifact yet).
 
@@ -25,7 +25,7 @@ iOS SDK only; the Node.js package `stickcode` on npm stays at 6.0.19 (separate v
 
 ## [6.1.0-beta.1] — iOS SDK pre-release, 2026
 
-First public iOS pre-release (tag `v6.1.0-beta.1`): same binaries as 6.1.0, binary-only SwiftPM/CocoaPods distribution and examples.
+First public iOS pre-release (tag `v6.1.0-beta.1`): binary-only SwiftPM/CocoaPods distribution and examples. Same public API/ABI as 6.1.0.
 
 ---
 

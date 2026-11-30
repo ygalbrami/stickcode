@@ -132,16 +132,23 @@ The previous beta (`v6.1.0-beta.1`) stays untouched. The three SwiftPM zips of 6
 Swift module interfaces); only the CocoaPods bundle zip differs (it now also carries the third-party notices and licence texts).
 
 ### Stable release gate (all must be true before tagging `v6.1.0`)
-1. **Licence terms for the SDK** are confirmed by the owner: `LICENSE.md` is a summary for the npm package, and the full agreement it points to
-   (`LICENSE` in the npm package) grants rights only with "a valid StickCode license file" and device activation — the iOS SDK has neither. Decide
-   the SDK's terms (and whether public download without a key is intended), then update `LICENSE.md` accordingly. Pods currently declare `:type => 'Proprietary', :file => 'LICENSE.md'`.
-2. **Status wording of the core is consistent with a stable release:** the public header `ios/include/stickcode/sc.h` still states that the SC2 format
-   is not fully frozen and that no independent review exists. Either complete/accept those items (format freeze, review) and update the header (this needs
-   a rebuild from the pinned OpenSSL 3.5.9 archive), or release with the disclosure in `ios/README.md` ("Limitations") and accept that risk explicitly.
-3. **Privacy manifest reason** (`C617.1`) is accepted by the owner, ideally after an App Store Connect / TestFlight validation of a real app that embeds the SDK (not done here).
-4. **Clean rebuild from the pinned OpenSSL source** (`openssl-3.5.9.tar.gz`, SHA-256 `603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a`,
-   <https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz>) if you want the XCFramework provably rebuilt from source; if it is
-   rebuilt, regenerate the assets and rerun the validators (checksums change).
+Technically complete and validated on branch `release/ios-6.1.0` (see `PROGRESS.md` in the private repository): clean rebuild from the pinned OpenSSL
+3.5.9 archive, device + simulator test matrix, clean CocoaPods/SwiftPM consumers, ABI/export checks, reproducibility, forbidden-file scans.
+What remains needs the owner:
+
+1. **SDK licence terms — exact confirmation needed.** `LICENSE.md` is a summary for the npm package; the full agreement it points to (`LICENSE` inside the npm package)
+   grants rights only with "a valid StickCode license file" and device activation, and says this repository holds documentation only. The iOS SDK has no licence file or activation.
+   Please confirm, in writing, which of these applies and update `LICENSE.md` (and the pods' `s.license`) accordingly:
+   (a) the existing StickCode Proprietary Software License Agreement also covers the iOS SDK binaries, or an SDK-specific agreement will be used;
+   (b) the SDK binaries may be downloaded publicly without a licence key (the SDK performs no licence check), with use governed only by the agreement;
+   (c) the support/warranty/liability wording is acceptable for a downloadable SDK. Pods currently declare `:type => 'Proprietary', :file => 'LICENSE.md'`; no open-source licence is claimed anywhere.
+2. **Status wording.** The public header `ios/include/stickcode/sc.h` still says the SC2 format is not fully frozen (OQ-12) and that no independent cryptographic review exists (OQ-18).
+   `ios/README.md` discloses both under "Limitations". Confirm you accept releasing as `6.1.0` (stable) with that disclosure, or choose a `-rc`/`-beta` tag, or close OQ-12/OQ-18 and update the header (a header-only change plus rebuild).
+3. **Privacy manifest reason `C617.1` — recommendation: keep it, confirm with Apple's tooling.** Evidence: a program linked against the SDK with `-dead_strip` imports exactly `stat`, `fstat`, `lstat`
+   (File-timestamp category) and no system-boot-time, disk-space or other required-reason API, so Apple's static scan will require the declaration. In the pinned OpenSSL source these calls are in
+   `conf_def.c` (config loading: disabled via `OPENSSL_INIT_NO_LOAD_CONFIG`), `randfile.c`, `by_dir.c`, `file_store.c` (none used by the SDK) and `rand_unix.c` (`/dev/urandom` fallback only when `getentropy` fails). The SDK never reads file timestamps itself.
+   `C617.1` ("inside the app container") is the closest valid reason; `0A2A.1` (SDK wrapper around the API) and `3B52.1`/`DDA9.1` do not fit. I cannot run Apple's privacy report or an App Store Connect/TestFlight validation:
+   please validate a real app that embeds the SDK (Xcode ▸ Product ▸ Archive ▸ Generate Privacy Report, then TestFlight upload) and confirm no ITMS-91053 warning.
 
 Owner steps after the gate (nothing here has been run for you; the stable assets are prepared on the local branch `release/ios-6.1.0`):
 1. Review and merge `release/ios-6.1.0` into `main`; push `main`.

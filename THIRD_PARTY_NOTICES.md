@@ -34,7 +34,7 @@ The iOS XCFrameworks statically contain, besides StickCode's own code:
 - **OpenSSL 3.5.9** (`libcrypto`, AES-256-GCM, CSPRNG) — Apache License 2.0, https://www.openssl.org/source/license.html
 - **Brotli 1.2.1** — MIT License (text above), https://github.com/google/brotli
 
-The licence texts are in [ios/licenses/](ios/licenses/) (`OpenSSL-Apache-2.0.txt`, `Brotli-MIT.txt`) and inside the CocoaPods bundle zip.
+The licence texts are in [ios/licenses/](ios/licenses/) (`OpenSSL-Apache-2.0.txt` — identical to `LICENSE.txt` of the pinned `openssl-3.5.9.tar.gz`, which contains no `NOTICE` file —, `Brotli-MIT.txt`) and inside the CocoaPods bundle zip.
 
 Apache-2.0 attribution for OpenSSL: "This product includes software developed by the OpenSSL Project." The complete Apache License 2.0
 text is at https://www.apache.org/licenses/LICENSE-2.0.txt.

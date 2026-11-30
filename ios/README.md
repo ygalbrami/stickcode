@@ -83,6 +83,11 @@ swift package compute-checksum StickCodeCore.xcframework.zip     # equals the ch
 - A true "before first unlock" Keychain read cannot be tested from an app; the vault uses `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`.
 - Android: no public artifact yet (see [examples/mobile/android](../examples/mobile/android/)).
 
+## Build provenance
+The C core is built from pinned, hash-verified sources: **OpenSSL 3.5.9** (`openssl-3.5.9.tar.gz`, SHA-256
+`603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a`) and **Brotli 1.2.1**, as static libraries with only the 11 `sc_*` functions exported.
+Two independent builds from that source produce bit-identical libraries, and the release assets are bit-reproducible (`SHA256SUMS`).
+
 ## Privacy manifest
 Every framework ships `PrivacyInfo.xcprivacy`: no tracking, no tracking domains, no collected data. The static OpenSSL objects reference
 `stat`/`fstat`/`lstat` (file-timestamp APIs), so one required-reason entry is declared (category `NSPrivacyAccessedAPICategoryFileTimestamp`,
