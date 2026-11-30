@@ -85,6 +85,17 @@ swift package compute-checksum StickCodeCore.xcframework.zip     # equals the ch
 - A true "before first unlock" Keychain read cannot be tested from an app; the vault uses `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`.
 - Android: no public artifact yet (see [examples/mobile/android](../examples/mobile/android/)).
 
+## Release status
+| Area | Status |
+|---|---|
+| SDK build, tests, packaging, distribution (SwiftPM, CocoaPods podspecs, checksums, examples) | **Complete and validated** — device + simulator test matrix, clean consumers, ABI/export check, reproducible build from pinned sources |
+| Independent cryptographic review | **Pending — external** (a third party must perform it; it has not been done and nothing here claims it) |
+| SC2 format freeze | **Not frozen** — disclosed above; a project decision, not a distribution step |
+| Privacy manifest reason `C617.1` | **Owner-approved**; the only remaining check is Apple's own Privacy Report / TestFlight validation of an app that embeds the SDK (needs an Apple Developer account) |
+| Apple signing, App Store, TestFlight | **Not required to distribute the SDK**; they apply to the app that integrates it |
+| CocoaPods Trunk (`pod 'StickCode', '6.1.0'` without a `:podspec`) | **Pending** — needs a Trunk session registered by the owner; use the `:podspec` form shown above until then |
+| Android | No public artifact yet |
+
 ## Build provenance
 The C core is built from pinned, hash-verified sources: **OpenSSL 3.5.9** (`openssl-3.5.9.tar.gz`, SHA-256
 `603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a`) and **Brotli 1.2.1**, as static libraries with only the 11 `sc_*` functions exported.
@@ -93,7 +104,7 @@ Two independent builds from that source produce bit-identical libraries, and the
 ## Privacy manifest
 Every framework ships `PrivacyInfo.xcprivacy`: no tracking, no tracking domains, no collected data. The static OpenSSL objects reference
 `stat`/`fstat`/`lstat` (file-timestamp APIs), so one required-reason entry is declared (category `NSPrivacyAccessedAPICategoryFileTimestamp`,
-reason `C617.1`, files inside the app container). The SDK itself never reads timestamps of any file: OpenSSL configuration loading is disabled,
+reason `C617.1`, files inside the app container; owner-approved). The SDK itself never reads timestamps of any file: OpenSSL configuration loading is disabled,
 and the engine, DSO, module and apps components are not built; only AES-256-GCM, HKDF/HMAC and the system RNG are used.
 
 ## Licensing and third-party components

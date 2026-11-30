@@ -134,8 +134,8 @@ Swift module interfaces); only the CocoaPods bundle zip differs (it now also car
 ### Stable release gate — owner confirmations (2026-11-30)
 1. **SDK licence:** the existing StickCode proprietary licence covers the iOS SDK binaries, and public download without a licence key is intended (the SDK performs no licence check).
 2. **Status:** released as stable `6.1.0` with the disclosure in `ios/README.md` ("Limitations"): independent cryptographic review pending; SC2 not fully frozen.
-3. **Privacy manifest:** reason `C617.1` kept. Evidence: a linked app imports only `stat`/`fstat`/`lstat` (File-timestamp category); in the pinned OpenSSL source they are in config loading
-   (disabled), seed-file, certificate-directory and file-store code (unused by the SDK) and a `/dev/urandom` fallback used only if `getentropy` fails. Not yet validated with Apple's privacy report / TestFlight.
+3. **Privacy manifest:** reason `C617.1` kept (owner-approved). Evidence: a linked app imports only `stat`/`fstat`/`lstat` (File-timestamp category); in the pinned OpenSSL source they are in config loading
+   (disabled), seed-file, certificate-directory and file-store code (unused by the SDK) and a `/dev/urandom` fallback used only if `getentropy` fails. The only remaining check is external: Apple's Privacy Report / TestFlight validation of an app that embeds the SDK (needs an Apple Developer account; not required to distribute the SDK).
 4. The C core is built from the pinned `openssl-3.5.9.tar.gz` (SHA-256 `603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a`); two builds are bit-identical.
 
 Publication status of `6.1.0` (2026-11-30): merged to `main` (`1f357cb`), tag `v6.1.0` pushed (annotated, -> `1f357cb`), GitHub release created by the workflow from
@@ -143,7 +143,7 @@ Publication status of `6.1.0` (2026-11-30): merged to `main` (`1f357cb`), tag `v
 `StickCodeKeychain.xcframework.zip`, `SHA256SUMS`). Verified from the public URLs: downloaded zips match `SHA256SUMS`, `Package.swift` checksums and the podspec sha256;
 `pod spec lint` of the live `StickCode.podspec`; the examples in `examples/mobile/` (SwiftPM resolved from the tag, CocoaPods installed from the live podspecs).
 
-Not done (needs separate explicit approval): CocoaPods Trunk. When approved: `pod trunk register <email> "<name>"` once, then
+Not done yet: CocoaPods Trunk. Strict `pod spec lint` (no `--allow-warnings`) passes for `StickCode.podspec` against the live assets and for `StickCodeKeychain.podspec` in the bundle layout; the names are free. It needs a Trunk session, i.e. the owner runs `pod trunk register <email> 'Ygal Brami' --description='StickCode release'` once and clicks the emailed link; then
 `pod trunk push ios/StickCode.podspec` followed by `pod trunk push ios/StickCodeKeychain.podspec` (the Keychain pod can only be linted after `StickCode` is on Trunk).
 Names `StickCode`, `StickCodeKeychain` and `StickCodeCore` were free on Trunk when checked.
 
