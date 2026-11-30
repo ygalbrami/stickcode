@@ -1,10 +1,23 @@
-# Android example — placeholder
+# Android example — StickCode 6.1.0
 
-**There is no public StickCode Android artifact yet, so there is no Android example.** This folder only marks the gap:
-no AAR, Maven coordinate, API or sample code is published, and none is invented here.
+The verified Android AAR is published in the [v6.1.0 GitHub release](https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0).
+It supports Android API 21+ and includes `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`.
 
-When a validated public Android release exists (signed AAR, supported ABIs, published coordinates), an example will be added
-here together with its own version and release notes. Track [CHANGELOG.md](../../../CHANGELOG.md) and
-[GitHub Releases](https://github.com/ygalbrami/stickcode/releases).
+## Add the AAR
+
+Download `StickCode-6.1.0.aar` and place it in your app's `libs/` directory:
+
+```kotlin
+repositories {
+    flatDir { dirs("libs") }
+}
+
+dependencies {
+    implementation(files("libs/StickCode-6.1.0.aar"))
+}
+```
+
+The Java API is in `com.stickcode.core`. Verify the downloaded artifact against `SHA256SUMS` before shipping it.
+The release AAR is a binary distribution; the native source remains in the private build workspace.
 
 For mobile today, see the iOS examples: [`../ios-swiftpm/`](../ios-swiftpm/), [`../ios-cocoapods/`](../ios-cocoapods/).
