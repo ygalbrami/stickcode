@@ -10,6 +10,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Mobile examples** ([examples/mobile/](examples/mobile/)): iOS Swift Package Manager and CocoaPods (Swift + Objective-C) examples for the iOS SDK `6.1.0-beta.1`, plus an Android placeholder (no public Android artifact yet). Documentation only; no SDK change, no new tag.
 - **iOS SDK `6.1.0-beta.1` (pre-release, not yet published):** binary-only Swift Package / CocoaPods distribution
   (`StickCode`, `StickCodeCore`, `StickCodeKeychain`; iOS 13+, device arm64, simulator arm64 + x86_64) described in
   [ios/README.md](ios/README.md). Binaries are GitHub Release assets of tag `v6.1.0-beta.1` (checksummed in `ios/SHA256SUMS`);

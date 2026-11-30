@@ -34,6 +34,10 @@ Swift API (`import StickCode`), an Objective-C/C module (`@import StickCodeCore;
 manifest. Installation, checksums and the pre-release status are in **[ios/README.md](ios/README.md)**. The binaries are attached to
 the GitHub Release `v6.1.0-beta.1` (not stored in git); the implementation source stays proprietary.
 
+**Mobile examples:** [examples/mobile/](examples/mobile/) — [Swift Package Manager](examples/mobile/ios-swiftpm/), [CocoaPods](examples/mobile/ios-cocoapods/) (Swift + Objective-C) and an Android [placeholder](examples/mobile/android/) (no public Android artifact yet).
+
+**Two separate version streams:** Node.js package `stickcode` on npm = `6.0.19` ([`VERSION`](VERSION)); iOS SDK = `6.1.0-beta.1` ([`ios/VERSION`](ios/VERSION), tag `v6.1.0-beta.1`). The Node examples in [examples/](examples/) do not apply to mobile.
+
 ---
 
 ## Features

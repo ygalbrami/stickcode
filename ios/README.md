@@ -22,6 +22,7 @@ proprietary and is not published). It is independent of the Node.js package `sti
 Xcode → *File ▸ Add Package Dependencies…* → `https://github.com/ygalbrami/stickcode` → *Exact Version* `6.1.0-beta.1`, or:
 ```swift
 .package(url: "https://github.com/ygalbrami/stickcode", exact: "6.1.0-beta.1")
+// (exact: needs swift-tools-version 5.6+; older tools: .exact("6.1.0-beta.1"))
 // target dependencies:
 .product(name: "StickCode", package: "stickcode"),
 .product(name: "StickCodeKeychain", package: "stickcode")   // optional Keychain key vault
@@ -53,6 +54,20 @@ let back = try key.decrypt(blob, aad: context)                              // t
 Keys: generate them from the platform CSPRNG; `StickCodeKeychain.KeychainKeyVault` creates and stores keys with
 `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, non-synchronizable (needs the app's keychain entitlement).
 Wrong keys, wrong AAD, corrupted or truncated blobs are rejected with an error and no output; nothing is logged.
+
+## Examples
+Complete, consumer-facing examples (public API only) live in [`examples/mobile/`](../examples/mobile/):
+[Swift Package Manager](../examples/mobile/ios-swiftpm/) (encrypt/decrypt, wrong key, corruption, Keychain key generation) and
+[CocoaPods](../examples/mobile/ios-cocoapods/) (`Podfile`, Swift, Objective-C). Android: [placeholder](../examples/mobile/android/), no public artifact yet.
+
+## Version streams
+This SDK: `6.1.0-beta.1` (this folder's [`VERSION`](VERSION), tag `v6.1.0-beta.1`). Node.js package `stickcode` on npm: `6.0.19`
+(repository [`VERSION`](../VERSION)). They are released independently.
+
+## Links
+Release: https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0-beta.1 ·
+assets: `https://github.com/ygalbrami/stickcode/releases/download/v6.1.0-beta.1/<asset>` ·
+podspecs: `https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0-beta.1/ios/StickCode.podspec` and `…/StickCodeKeychain.podspec`.
 
 ## Verify the download
 ```bash

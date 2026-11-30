@@ -126,6 +126,10 @@ files, OpenSSL/Brotli source, keys, provisioning profiles, logs or build output 
 Version stream: `ios/VERSION` (currently `6.1.0-beta.1`, tag `v6.1.0-beta.1`) is independent of `VERSION`/npm (`6.0.19`); the release
 workflow marks any tag containing `-` as a GitHub *pre-release*.
 
+Examples: [`examples/mobile/`](examples/mobile/) holds consumer-only examples that point at the public tag and release assets (no local paths).
+They live on `main`, not in the tagged commit, so adding or changing an example does **not** require a new tag; only a change to
+`ios/*.podspec`, `Package.swift` or the assets does (then a new iOS version/tag). Keep Node (`VERSION`, npm) and iOS (`ios/VERSION`) as separate streams.
+
 Owner steps (in this order; nothing here has been run for you):
 1. Decide the licence terms for the SDK binaries (`LICENSE.md` currently covers the npm package and "docs only" for this repo) and whether the pre-release may be public.
 2. Regenerate and re-validate the assets with the vendor's private release tooling (the build and validation scripts live in the private source repository, never here); it rewrites `ios/*.podspec`, `Package.swift` and `ios/SHA256SUMS` and produces the five assets listed below.
