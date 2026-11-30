@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-**StickCode itself is proprietary software** (see [LICENSE.md](LICENSE.md)).  
+**StickCode itself is proprietary software** (see [LICENSE.md](LICENSE.md)).
 The notices below apply only to components embedded or linked in the distributed npm package, not to StickCode as a whole.
 
 ---
@@ -34,9 +34,10 @@ The iOS XCFrameworks statically contain, besides StickCode's own code:
 - **OpenSSL 3.5.9** (`libcrypto`, AES-256-GCM, CSPRNG) — Apache License 2.0, https://www.openssl.org/source/license.html
 - **Brotli 1.2.1** — MIT License (text above), https://github.com/google/brotli
 
+The licence texts are in [ios/licenses/](ios/licenses/) (`OpenSSL-Apache-2.0.txt`, `Brotli-MIT.txt`) and inside the CocoaPods bundle zip.
+
 Apache-2.0 attribution for OpenSSL: "This product includes software developed by the OpenSSL Project." The complete Apache License 2.0
-text is at https://www.apache.org/licenses/LICENSE-2.0.txt. The release owner must make sure the licence texts ship with the SDK
-terms before distribution (see PUBLISHING.md, owner step 1).
+text is at https://www.apache.org/licenses/LICENSE-2.0.txt.
 
 ---
 

@@ -1,7 +1,7 @@
 # iOS example — CocoaPods
 
-StickCode iOS SDK **`6.1.0-beta.1`** (pre-release) · iOS 13+ · binary-only pods whose podspecs download
-`StickCode-ios-6.1.0-beta.1.zip` from the [GitHub Release `v6.1.0-beta.1`](https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0-beta.1)
+StickCode iOS SDK **`6.1.0`** · iOS 13+ · binary-only pods whose podspecs download
+`StickCode-ios-6.1.0.zip` from the [GitHub Release `v6.1.0`](https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0)
 (sha256 pinned in the podspec).
 
 1. Put the [`Podfile`](Podfile) next to your `.xcodeproj` and rename the target `MyApp` to your target.

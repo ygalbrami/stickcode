@@ -1,6 +1,6 @@
 # Publishing to GitHub
 
-This folder (`stickcode-github/`) contains **only** what should be public on GitHub.  
+This folder (`stickcode-github/`) contains **only** what should be public on GitHub.
 It does **not** include readable engine source: no `src/`, `c/`, `binding.gyp`, native binaries, readable `lib/*.js` loader utilities, or obfuscation scripts. It **does** include `dist/` — the exact obfuscated, integrity-signed JS files from the published npm build, kept in sync with the current release for transparency into what actually ships.
 
 Repository: **https://github.com/ygalbrami/stickcode**
@@ -123,21 +123,35 @@ only `ios/*.podspec`, the root `Package.swift` (SwiftPM requires it at the root)
 `ios/PrivacyInfo.xcprivacy`, `ios/SHA256SUMS`, `ios/VERSION` and the docs. **Never** add implementation source, `.swift` sources, `.a/.o`
 files, OpenSSL/Brotli source, keys, provisioning profiles, logs or build output (the private validator fails on any of them).
 
-Version stream: `ios/VERSION` (currently `6.1.0-beta.1`, tag `v6.1.0-beta.1`) is independent of `VERSION`/npm (`6.0.19`); the release
-workflow marks any tag containing `-` as a GitHub *pre-release*.
+Version stream: `ios/VERSION` (`6.1.0`, tag `v6.1.0`) is independent of `VERSION`/npm (`6.0.19`). A tag containing `-` (e.g. a future
+`6.2.0-rc.1`) is created as a GitHub *pre-release* by the workflow; a plain `vX.Y.Z` tag is a normal release and GitHub will show it as
+**Latest** (the README badge links to `releases/latest`) — decide whether the iOS SDK should be the "Latest" release or keep the Node release
+there (`gh release edit v6.1.0 --latest=false`).
 
-Examples: [`examples/mobile/`](examples/mobile/) holds consumer-only examples that point at the public tag and release assets (no local paths).
-They live on `main`, not in the tagged commit, so adding or changing an example does **not** require a new tag; only a change to
-`ios/*.podspec`, `Package.swift` or the assets does (then a new iOS version/tag). Keep Node (`VERSION`, npm) and iOS (`ios/VERSION`) as separate streams.
+The previous beta (`v6.1.0-beta.1`) stays untouched. The three SwiftPM zips of 6.1.0 are byte-identical to the beta's (same binaries and
+Swift module interfaces); only the CocoaPods bundle zip differs (it now also carries the third-party notices and licence texts).
 
-Owner steps (in this order; nothing here has been run for you):
-1. Decide the licence terms for the SDK binaries (`LICENSE.md` currently covers the npm package and "docs only" for this repo) and whether the pre-release may be public.
-2. Regenerate and re-validate the assets with the vendor's private release tooling (the build and validation scripts live in the private source repository, never here); it rewrites `ios/*.podspec`, `Package.swift` and `ios/SHA256SUMS` and produces the five assets listed below.
-3. Review `git status` here: only `ios/`, `Package.swift`, docs, workflow, `package.json`, `CHANGELOG.md`. Commit and push to `main`.
-4. Tag and push: `git tag -a v6.1.0-beta.1 -m "StickCode iOS SDK 6.1.0-beta.1" && git push origin v6.1.0-beta.1` (the workflow creates the pre-release from `docs/releases/v6.1.0-beta.1.md`).
-5. Upload the five assets: `gh release upload v6.1.0-beta.1 <out>/StickCode-ios-6.1.0-beta.1.zip <out>/StickCodeCore.xcframework.zip <out>/StickCode.xcframework.zip <out>/StickCodeKeychain.xcframework.zip <out>/SHA256SUMS`.
-6. Verify from the public URLs: `shasum -a 256 -c SHA256SUMS`; `pod spec lint ios/StickCode.podspec` and `pod spec lint ios/StickCodeKeychain.podspec --include-podspecs=ios/StickCode.podspec`; a clean SwiftPM project with `exact: "6.1.0-beta.1"`.
-7. Only then (optional): `pod trunk register …` once, then `pod trunk push ios/StickCode.podspec` followed by `pod trunk push ios/StickCodeKeychain.podspec`. Check first that the pod names are free (`pod trunk info StickCode`).
+### Stable release gate (all must be true before tagging `v6.1.0`)
+1. **Licence terms for the SDK** are confirmed by the owner: `LICENSE.md` is a summary for the npm package, and the full agreement it points to
+   (`LICENSE` in the npm package) grants rights only with "a valid StickCode license file" and device activation — the iOS SDK has neither. Decide
+   the SDK's terms (and whether public download without a key is intended), then update `LICENSE.md` accordingly. Pods currently declare `:type => 'Proprietary', :file => 'LICENSE.md'`.
+2. **Status wording of the core is consistent with a stable release:** the public header `ios/include/stickcode/sc.h` still states that the SC2 format
+   is not fully frozen and that no independent review exists. Either complete/accept those items (format freeze, review) and update the header (this needs
+   a rebuild from the pinned OpenSSL 3.5.9 archive), or release with the disclosure in `ios/README.md` ("Limitations") and accept that risk explicitly.
+3. **Privacy manifest reason** (`C617.1`) is accepted by the owner, ideally after an App Store Connect / TestFlight validation of a real app that embeds the SDK (not done here).
+4. **Clean rebuild from the pinned OpenSSL source** (`openssl-3.5.9.tar.gz`, SHA-256 `603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a`,
+   <https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz>) if you want the XCFramework provably rebuilt from source; if it is
+   rebuilt, regenerate the assets and rerun the validators (checksums change).
+
+Owner steps after the gate (nothing here has been run for you; the stable assets are prepared on the local branch `release/ios-6.1.0`):
+1. Review and merge `release/ios-6.1.0` into `main`; push `main`.
+2. Create the assets with the vendor's private release tooling (it rewrites `ios/*.podspec`, `Package.swift`, `ios/SHA256SUMS`); the expected files are:
+   `StickCode-ios-6.1.0.zip`, `StickCodeCore.xcframework.zip`, `StickCode.xcframework.zip`, `StickCodeKeychain.xcframework.zip`, `SHA256SUMS`.
+3. Tag and push: `git tag -a v6.1.0 -m "StickCode iOS SDK 6.1.0" && git push origin v6.1.0` (the workflow creates the release from `docs/releases/v6.1.0.md`).
+4. Upload the five assets: `gh release upload v6.1.0 StickCode-ios-6.1.0.zip StickCodeCore.xcframework.zip StickCode.xcframework.zip StickCodeKeychain.xcframework.zip SHA256SUMS`.
+5. Verify from the public URLs: `shasum -a 256 -c SHA256SUMS`; `pod spec lint ios/StickCode.podspec`; a clean SwiftPM project with `exact: "6.1.0"`; the examples in `examples/mobile/`.
+6. Only after explicit approval (optional): `pod trunk register <email> "<name>"` once, then `pod trunk push ios/StickCode.podspec`, then
+   `pod trunk push ios/StickCodeKeychain.podspec` (it can only be linted after `StickCode` is on Trunk). Names `StickCode`, `StickCodeKeychain` and `StickCodeCore` were free on Trunk when checked.
 
 ---
 

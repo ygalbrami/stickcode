@@ -6,10 +6,10 @@
 **StickCode** is a commercial Node.js compression and encryption engine. It combines Brotli, AES-256-GCM, integrity verification, and streaming into one API — for JSON exports, SQL dumps, logs, backups, and binary assets.
 
 > **Two products, two distribution channels.** The **Node.js engine** (`stickcode` on npm) and the **iOS SDK** (binary release assets,
-> see [ios/README.md](ios/README.md)) are versioned and installed separately; the iOS SDK is a **pre-release**.
+> see [ios/README.md](ios/README.md)) are versioned and installed separately; the iOS SDK is a **stable release (6.1.0)**.
 >
-> **This repository is a product showcase.**  
-> It contains documentation, examples, benchmark reports, release history, and the [obfuscated runtime build](dist/) for transparency.  
+> **This repository is a product showcase.**
+> It contains documentation, examples, benchmark reports, release history, and the [obfuscated runtime build](dist/) for transparency.
 > **The readable engine source code is proprietary** and is distributed under a [commercial license](LICENSE.md) via npm after purchase — it is not published here in any form.
 
 ---
@@ -27,16 +27,16 @@ The [`dist/`](dist/) folder holds the exact obfuscated, integrity-signed JS file
 
 ---
 
-## iOS SDK (pre-release)
+## iOS SDK
 
 Binary-only SDK for iOS 13+ (device arm64; simulator arm64/x86_64) via **Swift Package Manager** or **CocoaPods**, with a
 Swift API (`import StickCode`), an Objective-C/C module (`@import StickCodeCore;`), an optional Keychain key vault and a privacy
-manifest. Installation, checksums and the pre-release status are in **[ios/README.md](ios/README.md)**. The binaries are attached to
-the GitHub Release `v6.1.0-beta.1` (not stored in git); the implementation source stays proprietary.
+manifest. Installation, checksums and the known limitations are in **[ios/README.md](ios/README.md)**. The binaries are attached to
+the GitHub Release `v6.1.0` (not stored in git); the implementation source stays proprietary.
 
 **Mobile examples:** [examples/mobile/](examples/mobile/) — [Swift Package Manager](examples/mobile/ios-swiftpm/), [CocoaPods](examples/mobile/ios-cocoapods/) (Swift + Objective-C) and an Android [placeholder](examples/mobile/android/) (no public Android artifact yet).
 
-**Two separate version streams:** Node.js package `stickcode` on npm = `6.0.19` ([`VERSION`](VERSION)); iOS SDK = `6.1.0-beta.1` ([`ios/VERSION`](ios/VERSION), tag `v6.1.0-beta.1`). The Node examples in [examples/](examples/) do not apply to mobile.
+**Two separate version streams:** Node.js package `stickcode` on npm = `6.0.19` ([`VERSION`](VERSION)); iOS SDK = `6.1.0` ([`ios/VERSION`](ios/VERSION), tag `v6.1.0`). The Node examples in [examples/](examples/) do not apply to mobile.
 
 ---
 
@@ -134,10 +134,10 @@ Full tables: [benchmark/benchmark-results.md](benchmark/benchmark-results.md).
 
 ## License
 
-StickCode is **proprietary software**. See [LICENSE.md](LICENSE.md).  
+StickCode is **proprietary software**. See [LICENSE.md](LICENSE.md).
 Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-**Purchase & support:** contact the vendor for licensing.  
+**Purchase & support:** contact the vendor for licensing.
 **Issues:** [github.com/ygalbrami/stickcode/issues](https://github.com/ygalbrami/stickcode/issues)
 
 ---
@@ -150,6 +150,8 @@ Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 | 6.0.18 | [v6.0.18](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.18) | `npm install stickcode@6.0.18` |
 | 6.0.5 | [v6.0.5](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.5) | `npm install stickcode@6.0.5` |
 | 6.0.2 | [v6.0.2](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.2) | `npm install stickcode@6.0.2` |
+
+The iOS SDK is released separately (tag `v6.1.0`, [ios/README.md](ios/README.md)); it is not an npm release.
 
 GitHub **Releases** track documentation and milestone versions. The runtime engine is distributed on **npm** under a commercial license.
 

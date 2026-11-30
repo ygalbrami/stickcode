@@ -1,9 +1,9 @@
 // swift-tools-version:5.5
-// StickCode iOS SDK (binary-only) for Swift Package Manager. Generated with the release assets of tag v6.1.0-beta.1.
-// SwiftPM requires this file at the repository root. Add: .package(url: "https://github.com/ygalbrami/stickcode", exact: "6.1.0-beta.1")
+// StickCode iOS SDK (binary-only) for Swift Package Manager. Generated with the release assets of tag v6.1.0.
+// SwiftPM requires this file at the repository root. Add: .package(url: "https://github.com/ygalbrami/stickcode", exact: "6.1.0")
 import PackageDescription
 
-let release = "v6.1.0-beta.1"
+let release = "v6.1.0"
 let base = "https://github.com/ygalbrami/stickcode/releases/download/\(release)"
 
 let package = Package(
