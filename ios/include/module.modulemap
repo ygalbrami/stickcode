@@ -1,0 +1,7 @@
+// Clang module for the StickCode core C ABI (sc.h only). `link "c++"` because the static library
+// contains C++ objects (the shared core). Swift: `import StickCodeCore`.
+module StickCodeCore {
+    header "stickcode/sc.h"
+    link "c++"
+    export *
+}

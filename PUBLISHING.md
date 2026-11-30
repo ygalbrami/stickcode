@@ -116,6 +116,27 @@ Update the version number in `dist/README.md`, then commit and push. Do **not** 
 
 ---
 
+## iOS SDK (binary release assets)
+
+The iOS SDK is **not** stored in git (the XCFrameworks are ~8 MB each); it is attached to a GitHub Release. This repository carries
+only `ios/*.podspec`, the root `Package.swift` (SwiftPM requires it at the root), `ios/include/` (public `sc.h` + module map),
+`ios/PrivacyInfo.xcprivacy`, `ios/SHA256SUMS`, `ios/VERSION` and the docs. **Never** add implementation source, `.swift` sources, `.a/.o`
+files, OpenSSL/Brotli source, keys, provisioning profiles, logs or build output (the private validator fails on any of them).
+
+Version stream: `ios/VERSION` (currently `6.1.0-beta.1`, tag `v6.1.0-beta.1`) is independent of `VERSION`/npm (`6.0.19`); the release
+workflow marks any tag containing `-` as a GitHub *pre-release*.
+
+Owner steps (in this order; nothing here has been run for you):
+1. Decide the licence terms for the SDK binaries (`LICENSE.md` currently covers the npm package and "docs only" for this repo) and whether the pre-release may be public.
+2. Regenerate and re-validate the assets with the vendor's private release tooling (the build and validation scripts live in the private source repository, never here); it rewrites `ios/*.podspec`, `Package.swift` and `ios/SHA256SUMS` and produces the five assets listed below.
+3. Review `git status` here: only `ios/`, `Package.swift`, docs, workflow, `package.json`, `CHANGELOG.md`. Commit and push to `main`.
+4. Tag and push: `git tag -a v6.1.0-beta.1 -m "StickCode iOS SDK 6.1.0-beta.1" && git push origin v6.1.0-beta.1` (the workflow creates the pre-release from `docs/releases/v6.1.0-beta.1.md`).
+5. Upload the five assets: `gh release upload v6.1.0-beta.1 <out>/StickCode-ios-6.1.0-beta.1.zip <out>/StickCodeCore.xcframework.zip <out>/StickCode.xcframework.zip <out>/StickCodeKeychain.xcframework.zip <out>/SHA256SUMS`.
+6. Verify from the public URLs: `shasum -a 256 -c SHA256SUMS`; `pod spec lint ios/StickCode.podspec` and `pod spec lint ios/StickCodeKeychain.podspec --include-podspecs=ios/StickCode.podspec`; a clean SwiftPM project with `exact: "6.1.0-beta.1"`.
+7. Only then (optional): `pod trunk register …` once, then `pod trunk push ios/StickCode.podspec` followed by `pod trunk push ios/StickCodeKeychain.podspec`. Check first that the pod names are free (`pod trunk info StickCode`).
+
+---
+
 ## Future releases
 
 1. Update `VERSION`

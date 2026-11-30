@@ -7,6 +7,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- **iOS SDK `6.1.0-beta.1` (pre-release, not yet published):** binary-only Swift Package / CocoaPods distribution
+  (`StickCode`, `StickCodeCore`, `StickCodeKeychain`; iOS 13+, device arm64, simulator arm64 + x86_64) described in
+  [ios/README.md](ios/README.md). Binaries are GitHub Release assets of tag `v6.1.0-beta.1` (checksummed in `ios/SHA256SUMS`);
+  this repository carries only podspecs, `Package.swift`, public headers, the privacy manifest and docs. Independent of the npm package.
+
+---
+
 ## [6.0.19] — 2026
 
 Maintenance release: device-binding flexibility and documentation accuracy. No breaking changes.

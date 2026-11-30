@@ -41,5 +41,5 @@ jobs:
           name: StickCode ${{ github.ref_name }}
           body_path: ${{ steps.notes.outputs.body_path }}
           draft: false
-          prerelease: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: false

@@ -5,6 +5,9 @@
 
 **StickCode** is a commercial Node.js compression and encryption engine. It combines Brotli, AES-256-GCM, integrity verification, and streaming into one API — for JSON exports, SQL dumps, logs, backups, and binary assets.
 
+> **Two products, two distribution channels.** The **Node.js engine** (`stickcode` on npm) and the **iOS SDK** (binary release assets,
+> see [ios/README.md](ios/README.md)) are versioned and installed separately; the iOS SDK is a **pre-release**.
+>
 > **This repository is a product showcase.**  
 > It contains documentation, examples, benchmark reports, release history, and the [obfuscated runtime build](dist/) for transparency.  
 > **The readable engine source code is proprietary** and is distributed under a [commercial license](LICENSE.md) via npm after purchase — it is not published here in any form.
@@ -15,12 +18,21 @@
 
 | Included here | Distributed via npm (licensed) |
 |---------------|--------------------------------|
-| Documentation & API reference | Prebuilt native addon + compile fallback |
+| Documentation & API reference (Node and iOS) | Prebuilt native addon + compile fallback |
 | Runnable examples | RSA license activation & device binding |
 | Benchmark reports | The same obfuscated runtime, installable and ready to run |
 | [Obfuscated runtime](dist/) — for inspection, not standalone use | Readable engine source (`src/`, `c/`) — proprietary, npm-only |
 
 The [`dist/`](dist/) folder holds the exact obfuscated, integrity-signed JS files shipped in the current npm release — for transparency into what actually runs, without exposing the proprietary source.
+
+---
+
+## iOS SDK (pre-release)
+
+Binary-only SDK for iOS 13+ (device arm64; simulator arm64/x86_64) via **Swift Package Manager** or **CocoaPods**, with a
+Swift API (`import StickCode`), an Objective-C/C module (`@import StickCodeCore;`), an optional Keychain key vault and a privacy
+manifest. Installation, checksums and the pre-release status are in **[ios/README.md](ios/README.md)**. The binaries are attached to
+the GitHub Release `v6.1.0-beta.1` (not stored in git); the implementation source stays proprietary.
 
 ---
 

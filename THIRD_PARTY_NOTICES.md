@@ -27,6 +27,19 @@ The native addon may link against **OpenSSL** for AES-256-GCM. OpenSSL 3.x is li
 
 ---
 
+## iOS SDK (binary release assets, `ios/`)
+
+The iOS XCFrameworks statically contain, besides StickCode's own code:
+
+- **OpenSSL 3.5.9** (`libcrypto`, AES-256-GCM, CSPRNG) — Apache License 2.0, https://www.openssl.org/source/license.html
+- **Brotli 1.2.1** — MIT License (text above), https://github.com/google/brotli
+
+Apache-2.0 attribution for OpenSSL: "This product includes software developed by the OpenSSL Project." The complete Apache License 2.0
+text is at https://www.apache.org/licenses/LICENSE-2.0.txt. The release owner must make sure the licence texts ship with the SDK
+terms before distribution (see PUBLISHING.md, owner step 1).
+
+---
+
 ## Node.js ecosystem (runtime)
 
 Published package runtime dependency:
