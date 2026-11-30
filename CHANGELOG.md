@@ -19,7 +19,7 @@ iOS SDK only; the Node.js package `stickcode` on npm stays at 6.0.19 (separate v
   (no public Android artifact yet).
 
 ### Known limitations
-- No independent cryptographic review has been performed ([ios/README.md#limitations](ios/README.md#limitations)).
+- The independent cryptographic review is pending and SC2 is not fully frozen; stored blobs may need migration if the format changes ([ios/README.md#limitations](ios/README.md#limitations)).
 
 ---
 

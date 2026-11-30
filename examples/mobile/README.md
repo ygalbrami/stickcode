@@ -13,5 +13,5 @@ nothing here contains implementation source, and nothing references a local path
 **Version streams (separate):** the iOS SDK is `6.1.0` (see [`../../ios/VERSION`](../../ios/VERSION)); the Node.js package
 `stickcode` on npm is `6.0.19` (see [`../../VERSION`](../../VERSION)). The Node examples in the parent folder do not apply to mobile.
 
-> Known limitation: the core has not had an independent cryptographic review (see [ios/README.md](../../ios/README.md#limitations)).
+> Known limitations: the independent cryptographic review is pending and SC2 is not fully frozen (see [ios/README.md](../../ios/README.md#limitations)).
 > Keys in the examples are generated with the system CSPRNG and are never printed or logged.

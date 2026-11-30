@@ -3,7 +3,7 @@
 **Version `6.1.0` · iOS 13.0+ · device `arm64`, simulator `arm64` + `x86_64` · Swift 5.5+ and Objective-C**
 
 > **Release 6.1.0** of the iOS SDK (C ABI version 1). Read [Limitations](#limitations) and [Licensing](#licensing-and-third-party-components)
-> before shipping: no independent cryptographic review has been performed yet.
+> before shipping: **the independent cryptographic review is pending, and the SC2 format is not fully frozen.**
 
 This folder is the **public distribution metadata** of the iOS SDK: podspecs, SwiftPM manifest (at the repository root),
 public headers, privacy manifest and checksums. The compiled SDK is attached to the GitHub Release
@@ -77,8 +77,10 @@ swift package compute-checksum StickCodeCore.xcframework.zip     # equals the ch
 `Package.swift` pins the SwiftPM checksums and `ios/*.podspec` pin the bundle `sha256`.
 
 ## Limitations
-- **No independent cryptographic review** of the core has been performed. The public header `sc.h` documents the status of the SC2 format
-  and of the review; read its first comment block before relying on long-term compatibility of stored blobs.
+- **Independent cryptographic review: pending.** No third-party security review of the core has been performed.
+- **SC2 is not fully frozen.** The SC2 container format is specified but not yet frozen (an open item concerns the bound on the compressed size
+  checked before authentication). Blobs you store today may need migration if the format changes in a later release; do not assume
+  indefinite compatibility until a release states that SC2 is frozen. The public header `sc.h` carries the same status note.
 - Platforms: iOS 13+, device `arm64`, simulator `arm64` + `x86_64`. No Mac Catalyst, macOS, tvOS, watchOS or `armv7`; no bitcode.
 - A true "before first unlock" Keychain read cannot be tested from an app; the vault uses `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`.
 - Android: no public artifact yet (see [examples/mobile/android](../examples/mobile/android/)).
