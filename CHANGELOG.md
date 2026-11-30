@@ -16,6 +16,7 @@ iOS SDK only; the Node.js package `stickcode` on npm stays at 6.0.19 (separate v
   simulator arm64 + x86_64); see [ios/README.md](ios/README.md). Binaries are GitHub Release assets of tag `v6.1.0` (checksummed in `ios/SHA256SUMS`).
   API/ABI-identical to `6.1.0-beta.1` (same header, exports and Swift interfaces); the C core was rebuilt from the pinned OpenSSL 3.5.9 and Brotli 1.2.1 sources, and the CocoaPods bundle now also ships the third-party notices and licence texts.
 - **Android SDK 6.1.0** — verified AAR release asset for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`, with JNI, Java API and 16KB-aligned native segments. Physical-device instrumentation passed 20/20 on the validation device.
+  Published to Maven Central as `io.github.ygalbrami:stickcode-android:6.1.0`.
 - **Mobile examples** ([examples/mobile/](examples/mobile/)): iOS Swift Package Manager and CocoaPods (Swift + Objective-C), plus Android integration materials.
 
 ### Known limitations

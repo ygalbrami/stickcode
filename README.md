@@ -36,7 +36,14 @@ Swift API (`import StickCode`), an Objective-C/C module (`@import StickCodeCore;
 manifest. Installation, checksums and the known limitations are in **[ios/README.md](ios/README.md)**. The binaries are attached to
 the GitHub Release `v6.1.0` (not stored in git); the implementation source stays proprietary.
 
-**Android 6.1.0:** the verified release AAR is available as [`StickCode-6.1.0.aar`](https://github.com/ygalbrami/stickcode/releases/download/v6.1.0/StickCode-6.1.0.aar). It contains JNI and the shared SC2 engine for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`; all tested native segments are 16KB-aligned. Add the AAR as a local Gradle dependency and enable `jniLibs` packaging for the included ABI folders. The Android Java API is under `com.stickcode.core`.
+**Android 6.1.0:** the verified release AAR is available as [`StickCode-6.1.0.aar`](https://github.com/ygalbrami/stickcode/releases/download/v6.1.0/StickCode-6.1.0.aar). It is also published to Maven Central as `io.github.ygalbrami:stickcode-android:6.1.0`:
+
+```gradle
+repositories { mavenCentral() }
+dependencies { implementation("io.github.ygalbrami:stickcode-android:6.1.0") }
+```
+
+The artifact contains JNI and the shared SC2 engine for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`; all tested native segments are 16KB-aligned. The Android Java API is under `com.stickcode.core`.
 
 **Mobile examples:** [examples/mobile/](examples/mobile/) — [Swift Package Manager](examples/mobile/ios-swiftpm/), [CocoaPods](examples/mobile/ios-cocoapods/) (Swift + Objective-C) and the Android integration materials.
 
