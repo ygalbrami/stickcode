@@ -7,6 +7,27 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [6.2.1] — Independent-message batching, 2026
+
+### Added
+- Multi-core batch processing (C core `sc_encrypt_batch`, Node `encryptBatch`, Android `StickKey.encryptBatch`, iOS `StickKey.encryptBatch`) for **independent** messages.
+  Workers are chosen automatically from CPU cores, batch size and available memory; small batches (under 256 KiB total) and low-memory devices stay on one core.
+  A single authenticated SC2 message is never split; each message is a normal StickCode message. Results keep input order with a per-item status.
+- Measured (C core, macOS 8 logical CPUs, 24 messages per batch, mean of 3 runs): automatic vs one worker was 0.8×–1.1× for 64 KiB messages (no gain),
+  1.3×–1.5× for 256 KiB and 2.0×–2.2× for 1 MiB; total CPU time rose about 2–6×. Memory use grows with messages in flight (bounded input, 8 MiB by default).
+  Thermal and battery effects were not measured. Method and full table: `docs/release-notes-6.2.1.md`.
+- **How to turn it off:** Node `{ singleWorker: true }`, Android `new BatchOptions(true, ...)`, iOS `StickBatchOptions(singleWorker: true)`, C `SC_BATCH_SINGLE_WORKER`.
+  There is no numeric worker setting and no global switch; single-message calls are unchanged.
+- Examples for all four platforms in `stickcode-github/examples/multicore/`; batch benchmarks in `core/bench/batch_benchmark.c` and `node/bench/batch-benchmark.js`.
+
+### Unchanged
+- `sc_encrypt` / `sc_decrypt`, SC2 wire format and ABI version. One authenticated message is never split across workers.
+
+### Release status
+- npm `stickcode@6.2.1` is published (darwin-x64 prebuild only at the time of the audit). Mobile SDK artifacts carrying the batch API must be rebuilt and published separately.
+
+---
+
 ## [6.1.0] — Mobile SDKs, 2026
 
 iOS SDK only; the Node.js package `stickcode` on npm stays at 6.0.19 (separate version stream, see `ios/VERSION`).

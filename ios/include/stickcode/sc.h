@@ -64,6 +64,7 @@ extern "C" {
 #define SC_ERR_NOMEM (-13)
 #define SC_ERR_INTERNAL (-14)
 #define SC_ERR_COMPRESSION_UNAVAILABLE (-15)
+#define SC_ERR_CANCELLED (-16)
 
 /* Opaque, immutable after creation. One handle per key (D14); safe for concurrent use. */
 typedef struct sc_key sc_key;
@@ -139,6 +140,40 @@ SC_API void sc_free(void *p);
 
 /* Wipes caller-owned memory in a way the compiler may not remove. NULL or len 0 is a no-op. */
 SC_API void sc_wipe(void *p, size_t len);
+
+/* Independent-message batch API. This is additive to ABI v1; existing callers are unchanged. */
+#define SC_BATCH_SINGLE_WORKER 0x00000001u
+typedef struct sc_cancel_token sc_cancel_token;
+typedef struct sc_batch_item {
+  const uint8_t *plaintext;
+  size_t plaintext_len;
+  const uint8_t *aad;
+  size_t aad_len;
+  uint8_t *output;
+  size_t output_len;
+  int status;
+} sc_batch_item;
+typedef struct sc_batch_options {
+  size_t struct_size;
+  uint32_t flags;                 /* only SC_BATCH_SINGLE_WORKER is defined */
+  size_t max_in_flight_bytes;     /* 0 = conservative automatic limit */
+  sc_cancel_token *cancel_token;  /* NULL = cannot be cancelled */
+} sc_batch_options;
+
+/* Creates/cancels/releases a token. Cancellation is cooperative: already-running items may
+ * finish, while queued items receive SC_ERR_CANCELLED. The token may be shared by one batch. */
+SC_API int sc_cancel_token_new(sc_cancel_token **out);
+SC_API void sc_cancel_token_cancel(sc_cancel_token *token);
+SC_API void sc_cancel_token_free(sc_cancel_token *token);
+
+/* Processes items in input order, using independent workers internally. Results stay in the same
+ * item array; each successful output is library-owned and must be released with sc_free. The
+ * function returns SC_OK only when every item succeeds, SC_ERR_CANCELLED if cancellation occurred,
+ * or SC_ERR_INTERNAL for a batch-level failure; inspect item.status for each item. No numeric worker
+ * count is exposed. */
+SC_API int sc_encrypt_batch(const sc_key *k, sc_batch_item *items, size_t item_count,
+                            uint32_t flags, int quality, const sc_limits *limits,
+                            const sc_batch_options *options);
 
 #ifdef __cplusplus
 }
