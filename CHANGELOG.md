@@ -7,6 +7,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [6.2.2] — Node patch release, 2026-12-03
+
+- Republishes the validated obfuscated/signed Node runtime with the intended public API, documentation, licenses and darwin-x64/linux-x64 binary artifacts only.
+- Retains automatic worker selection for independent-message batches and `{ singleWorker: true }` as the simple opt-out; mobile batch support and benchmark guidance remain documented.
+
+### Release status
+- npm `stickcode@6.2.2` is the current package release; mobile artifacts remain separate release candidates.
+
 ## [6.2.1] — Independent-message batching, 2026
 
 ### Added

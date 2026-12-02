@@ -1,9 +1,9 @@
 // swift-tools-version:5.5
-// StickCode iOS SDK (binary-only) for Swift Package Manager. Generated with the release assets of tag v6.2.1.
-// SwiftPM requires this file at the repository root. Add: .package(url: "https://github.com/ygalbrami/stickcode", exact: "6.2.1")
+// StickCode iOS SDK (binary-only) for Swift Package Manager. Generated with the release assets of tag v6.2.2.
+// SwiftPM requires this file at the repository root. Add: .package(url: "https://github.com/ygalbrami/stickcode", exact: "6.2.2")
 import PackageDescription
 
-let release = "v6.2.1"
+let release = "v6.2.2"
 let base = "https://github.com/ygalbrami/stickcode/releases/download/\(release)"
 
 let package = Package(
@@ -14,8 +14,8 @@ let package = Package(
         .library(name: "StickCodeKeychain", targets: ["StickCodeKeychain", "StickCode", "StickCodeCore"]),
     ],
     targets: [
-        .binaryTarget(name: "StickCodeCore", url: "\(base)/StickCodeCore.xcframework.zip", checksum: "0695a10f353c81767ce0a0ed6276b2d96ff6077ccbdefa6fe0a09c2f8346d215"),
-        .binaryTarget(name: "StickCode", url: "\(base)/StickCode.xcframework.zip", checksum: "bca99c01b9db531583e6406838a78be453cb23bca0b2b8b09e0638ea19845f50"),
-        .binaryTarget(name: "StickCodeKeychain", url: "\(base)/StickCodeKeychain.xcframework.zip", checksum: "fd613c241edc0ea70666da33c3eeaffd99b4bc6135de99c2f3a457fbb72d4f7e"),
+        .binaryTarget(name: "StickCodeCore", url: "\(base)/StickCodeCore.xcframework.zip", checksum: "f0250e4b953e3b6b5298824903ddee8cc5752fb706b46a5f9b8c6d815f90b545"),
+        .binaryTarget(name: "StickCode", url: "\(base)/StickCode.xcframework.zip", checksum: "3707bb412396ac2fe761c0beb3d7c410361a895d3e9562d8b1d6c96392706882"),
+        .binaryTarget(name: "StickCodeKeychain", url: "\(base)/StickCodeKeychain.xcframework.zip", checksum: "c4d0307c3b4ba1e8426839d2b8b1fad659b4361e9f5d255719d4f3eb7eb07328"),
     ]
 )

@@ -47,7 +47,7 @@ The artifact contains JNI and the shared SC2 engine for `arm64-v8a`, `armeabi-v7
 
 **Mobile examples:** [examples/mobile/](examples/mobile/) — [Swift Package Manager](examples/mobile/ios-swiftpm/), [CocoaPods](examples/mobile/ios-cocoapods/) (Swift + Objective-C) and the Android integration materials.
 
-**Current version:** Node.js package `stickcode` on npm = `6.2.1` ([`VERSION`](VERSION)); mobile SDK release candidate = `6.2.1` ([`ios/VERSION`](ios/VERSION)). The Node examples in [examples/](examples/) do not apply to mobile.
+**Current version:** Node.js package `stickcode` on npm = `6.2.2` ([`VERSION`](VERSION)); mobile SDK release candidate = `6.2.1` ([`ios/VERSION`](ios/VERSION)). The Node examples in [examples/](examples/) do not apply to mobile.
 
 ---
 
@@ -384,7 +384,7 @@ Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 | Version | GitHub | npm |
 |---------|--------|-----|
-| **6.2.1** (latest) | GitHub release pending | `npm install stickcode@6.2.1` |
+| **6.2.2** (latest) | GitHub release pending | `npm install stickcode@6.2.2` |
 | 6.0.19 | [v6.0.19](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.19) | `npm install stickcode@6.0.19` |
 | 6.0.18 | [v6.0.18](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.18) | `npm install stickcode@6.0.18` |
 | 6.0.5 | [v6.0.5](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.5) | `npm install stickcode@6.0.5` |
