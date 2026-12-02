@@ -1,11 +1,11 @@
-# Example Podfile: StickCode iOS SDK 6.1.0  from the public podspecs of the Git tag.
-# The pods are binary-only: the podspecs download StickCode-ios-6.1.0.zip from the GitHub Release and verify its sha256.
-# (Not on CocoaPods Trunk yet; after a Trunk release this becomes:  pod 'StickCode', '6.1.0')
+# Example Podfile: StickCode iOS SDK 6.2.1 from the public podspecs of the Git tag.
+# The pods are binary-only: the podspecs download StickCode-ios-6.2.1.zip from the GitHub Release and verify its sha256.
+# (Not on CocoaPods Trunk yet; after a Trunk release this becomes:  pod 'StickCode', '6.2.1')
 platform :ios, '13.0'
 
 target 'MyApp' do
   use_frameworks! :linkage => :static   # plain `use_frameworks!` and no `use_frameworks!` (static libraries) also work
 
-  pod 'StickCode',         :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0/ios/StickCode.podspec'
-  pod 'StickCodeKeychain', :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.1.0/ios/StickCodeKeychain.podspec'  # optional
+  pod 'StickCode',         :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.2.1/ios/StickCode.podspec'
+  pod 'StickCodeKeychain', :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.2.1/ios/StickCodeKeychain.podspec'  # optional
 end

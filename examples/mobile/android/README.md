@@ -1,11 +1,11 @@
-# Android example — StickCode 6.1.0
+# Android example — StickCode 6.2.1
 
-The verified Android AAR is published in the [v6.1.0 GitHub release](https://github.com/ygalbrami/stickcode/releases/tag/v6.1.0).
+The verified Android AAR will be published in the [v6.2.1 GitHub release](https://github.com/ygalbrami/stickcode/releases/tag/v6.2.1).
 It supports Android API 21+ and includes `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`.
 
 ## Add the AAR
 
-Download `StickCode-6.1.0.aar` and place it in your app's `libs/` directory:
+Download `StickCode-6.2.1.aar` and place it in your app's `libs/` directory:
 
 ```kotlin
 repositories {
@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-    implementation(files("libs/StickCode-6.1.0.aar"))
+    implementation(files("libs/StickCode-6.2.1.aar"))
 }
 ```
 
