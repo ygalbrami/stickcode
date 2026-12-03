@@ -1,28 +1,28 @@
 # StickCode for iOS — binary SDK
 
-**Version `6.2.1` · iOS 13.0+ · device `arm64`, simulator `arm64` + `x86_64` · Swift 5.5+ and Objective-C**
+**Version `6.3.0` · iOS 13.0+ · device `arm64`, simulator `arm64` + `x86_64` · Swift 5.5+ and Objective-C**
 
-> **Release 6.2.1** of the iOS SDK (C ABI version 1). Read [Limitations](#limitations) and [Licensing](#licensing-and-third-party-components)
+> **Release 6.3.0** of the iOS SDK (C ABI version 1). Read [Limitations](#limitations) and [Licensing](#licensing-and-third-party-components)
 > before shipping: **the independent cryptographic review is pending, and the SC2 format is not fully frozen.**
 
 This folder is the **public distribution metadata** of the iOS SDK: podspecs, SwiftPM manifest (at the repository root),
 public headers, privacy manifest and checksums. The compiled SDK is attached to the GitHub Release
-[`v6.2.1`](https://github.com/ygalbrami/stickcode/releases/tag/v6.2.1) (binary-only; the implementation source is
+[`v6.3.0`](https://github.com/ygalbrami/stickcode/releases/tag/v6.3.0) (binary-only; the implementation source is
 proprietary and is not published). It is independent of the Node.js package `stickcode` on npm.
 
 | Release asset | Used by |
 |---|---|
-| `StickCode-ios-6.2.1.zip` | CocoaPods (`StickCode`, `StickCodeKeychain`) |
+| `StickCode-ios-6.3.0.zip` | CocoaPods (`StickCode`, `StickCodeKeychain`) |
 | `StickCodeCore.xcframework.zip`, `StickCode.xcframework.zip`, `StickCodeKeychain.xcframework.zip` | Swift Package Manager |
 | `SHA256SUMS` | integrity of every file in the XCFrameworks and of every zip |
 
 ## Install
 
 ### Swift Package Manager
-Xcode → *File ▸ Add Package Dependencies…* → `https://github.com/ygalbrami/stickcode` → *Exact Version* `6.2.1`, or:
+Xcode → *File ▸ Add Package Dependencies…* → `https://github.com/ygalbrami/stickcode` → *Exact Version* `6.3.0`, or:
 ```swift
-.package(url: "https://github.com/ygalbrami/stickcode", exact: "6.2.1")
-// (exact: needs swift-tools-version 5.6+; older tools: .exact("6.2.1"))
+.package(url: "https://github.com/ygalbrami/stickcode", exact: "6.3.0")
+// (exact: needs swift-tools-version 5.6+; older tools: .exact("6.3.0"))
 // target dependencies:
 .product(name: "StickCode", package: "stickcode"),
 .product(name: "StickCodeKeychain", package: "stickcode")   // optional Keychain key vault
@@ -34,11 +34,11 @@ Until the pods are on CocoaPods Trunk, point at the podspecs of the tag:
 platform :ios, '13.0'
 target 'MyApp' do
   use_frameworks! :linkage => :static   # plain use_frameworks! and no use_frameworks! also work
-  pod 'StickCode',         :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.2.1/ios/StickCode.podspec'
-  pod 'StickCodeKeychain', :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.2.1/ios/StickCodeKeychain.podspec'
+  pod 'StickCode',         :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.3.0/ios/StickCode.podspec'
+  pod 'StickCodeKeychain', :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.3.0/ios/StickCodeKeychain.podspec'
 end
 ```
-After a Trunk release this becomes `pod 'StickCode', '6.2.1'`.
+After a Trunk release this becomes `pod 'StickCode', '6.3.0'`.
 
 ## Use
 ```swift
@@ -65,13 +65,13 @@ Complete, consumer-facing examples (public API only) live in [`examples/mobile/`
 [CocoaPods](../examples/mobile/ios-cocoapods/) (`Podfile`, Swift, Objective-C). Android: [placeholder](../examples/mobile/android/), no public artifact yet.
 
 ## Version streams
-This SDK: `6.2.1` (this folder's [`VERSION`](VERSION), tag `v6.2.1`). Node.js package `stickcode` on npm: `6.2.1`
+This SDK: `6.3.0` (this folder's [`VERSION`](VERSION), tag `v6.3.0`). Node.js package `stickcode` on npm: `6.3.0`
 (repository [`VERSION`](../VERSION)). They are released independently.
 
 ## Links
-Release: https://github.com/ygalbrami/stickcode/releases/tag/v6.2.1 ·
-assets: `https://github.com/ygalbrami/stickcode/releases/download/v6.2.1/<asset>` ·
-podspecs: `https://raw.githubusercontent.com/ygalbrami/stickcode/v6.2.1/ios/StickCode.podspec` and `…/StickCodeKeychain.podspec`.
+Release: https://github.com/ygalbrami/stickcode/releases/tag/v6.3.0 ·
+assets: `https://github.com/ygalbrami/stickcode/releases/download/v6.3.0/<asset>` ·
+podspecs: `https://raw.githubusercontent.com/ygalbrami/stickcode/v6.3.0/ios/StickCode.podspec` and `…/StickCodeKeychain.podspec`.
 
 ## Verify the download
 ```bash
@@ -97,7 +97,7 @@ swift package compute-checksum StickCodeCore.xcframework.zip     # equals the ch
 | SC2 format freeze | **Not frozen** — disclosed above; a project decision, not a distribution step |
 | Privacy manifest reason `C617.1` | **Owner-approved**; the only remaining check is Apple's own Privacy Report / TestFlight validation of an app that embeds the SDK (needs an Apple Developer account) |
 | Apple signing, App Store, TestFlight | **Not required to distribute the SDK**; they apply to the app that integrates it |
-| CocoaPods Trunk (`pod 'StickCode', '6.2.1'` without a `:podspec`) | **Pending** — needs a Trunk session registered by the owner; use the `:podspec` form shown above until then |
+| CocoaPods Trunk (`pod 'StickCode', '6.3.0'` without a `:podspec`) | **Pending** — needs a Trunk session registered by the owner; use the `:podspec` form shown above until then |
 | Android | No public artifact yet |
 
 ## Build provenance
@@ -114,7 +114,7 @@ and the engine, DSO, module and apps components are not built; only AES-256-GCM,
 ## Licensing and third-party components
 The SDK is proprietary; see [LICENSE.md](../LICENSE.md). The binaries statically contain **OpenSSL 3.5.9** (Apache-2.0) and **Brotli 1.2.1** (MIT):
 their notices and licence texts are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) and [`licenses/`](licenses/), and are also shipped
-inside `StickCode-ios-6.2.1.zip` (the CocoaPods bundle).
+inside `StickCode-ios-6.3.0.zip` (the CocoaPods bundle).
 
 ## What is (and is not) in this folder
 `StickCode.podspec`, `StickCodeKeychain.podspec`, `include/` (public `sc.h` + module map), `licenses/` (third-party licence texts),

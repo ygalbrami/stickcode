@@ -7,6 +7,20 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [6.3.0] — SC2S streaming API (backward-compatible minor), 2026-12-04
+
+### Added
+- **SC2S**: a versioned, chunked, authenticated streaming format for data larger than the 256 MiB one-shot limit, implemented in the C core (`sc_stream_*`), Node (`createSc2sEncryptStream`, `createSc2sDecryptStream`, `pipeSc2sEncrypt`, `pipeSc2sDecrypt`, `pipeDecryptAuto`), Android (Java `StickStream*` and Kotlin wrappers) and iOS (`StickStreamEncryptor`, `StickStreamDecryptor`).
+- AES-256-GCM per chunk with a counter nonce, header-bound AAD, key commitment, truncation / reorder / duplicate / splice detection, per-chunk Brotli, cancellation, and decrypt resume at authenticated record boundaries.
+- Default chunk size 4 MiB; independent chunks are processed in parallel automatically, `singleWorker` is the only override (no worker-count selector).
+
+### Unchanged
+- Existing SC2 messages and the legacy stream keep decrypting; the one-shot `encrypt` limit stays 256 MiB (`ERR_STICKCODE_INPUT_TOO_LARGE`). Public C ABI v1 only gains the `sc_stream_*` functions.
+
+### Practical limits (no claim of unlimited size)
+- One-shot: 256 MiB. Larger data: SC2S, at most 2^32 chunks per stream, plus storage, filesystem and platform limits.
+- Android devices were exercised on arm64-v8a only (other ABIs are build- and symbol-audited). Gradle `connectedDebugAndroidTest` could not install on the test phone (`INSTALL_FAILED_VERIFICATION_FAILURE`, a device package-verifier policy); the same APK installed with `adb install -t` and the instrumentation suite passed there. The Gradle install task is not claimed as passed.
+
 ## [6.2.2] — Node patch release, 2026-12-03
 
 - Republishes the validated obfuscated/signed Node runtime with the intended public API, documentation, licenses and darwin-x64/linux-x64 binary artifacts only.

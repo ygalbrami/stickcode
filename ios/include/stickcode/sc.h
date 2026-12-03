@@ -175,6 +175,82 @@ SC_API int sc_encrypt_batch(const sc_key *k, sc_batch_item *items, size_t item_c
                             uint32_t flags, int quality, const sc_limits *limits,
                             const sc_batch_options *options);
 
+/* ---- SC2S: chunked authenticated streaming (additive to ABI v1; the SC2 format is unchanged) -------
+ * Data of any size is processed in chunks of 2^chunk_log2 bytes (default 4 MiB). Every chunk is
+ * compressed on its own (Brotli, optional), sealed on its own (AES-256-GCM, unique per-stream key,
+ * counter-based chunk position) and bound to the stream header, its index, a final-chunk marker and
+ * the caller's AAD. Memory depends on the chunk size and the caller's buffers, never on the total
+ * size. Only independent chunks are processed in parallel; a chunk is never split. A stream is
+ * complete only when sc_stream_decrypt_finish returns SC_OK: plaintext handed out earlier is
+ * authentic per chunk, but a missing tail is detected only there (SC_ERR_TRUNCATED).
+ * Practical limits: at most 2^32 chunks per stream (16 PiB at 4 MiB), plus storage and platform
+ * limits. The one-shot sc_encrypt / sc_decrypt limits are unchanged. */
+#define SC_STREAM_HEADER_LEN 71u
+#define SC_STREAM_MIN_CHUNK_LOG2 16u
+#define SC_STREAM_MAX_CHUNK_LOG2 24u
+#define SC_STREAM_DEFAULT_CHUNK_LOG2 22u
+/* Largest size of one sealed record (length field, mode byte, data, tag) for a chunk_log2. */
+#define SC_STREAM_RECORD_MAX(chunk_log2) ((((size_t)1) << (chunk_log2)) + 21u)
+#define SC_STREAM_SINGLE_WORKER 0x00000001u /* process chunks one at a time (no parallelism) */
+#define SC_STREAM_NO_COMPRESS 0x00000002u   /* store chunks without Brotli */
+
+typedef struct sc_stream_options {
+  size_t struct_size;            /* sizeof(sc_stream_options) */
+  uint32_t flags;                /* SC_STREAM_* bits only */
+  uint32_t chunk_log2;           /* 0 = SC_STREAM_DEFAULT_CHUNK_LOG2; else 16..24; encryption only */
+  int quality;                   /* SC_QUALITY_DEFAULT (5) or 0..11; must be default with NO_COMPRESS */
+  sc_cancel_token *cancel_token; /* NULL = cannot be cancelled */
+} sc_stream_options;
+
+typedef struct sc_stream_encryptor sc_stream_encryptor;
+typedef struct sc_stream_decryptor sc_stream_decryptor;
+
+/* options NULL = defaults. aad (optional, at most SC_MAX_AAD) is bound into every chunk; the
+ * decryptor must be given the same bytes. *out is NULL on failure. */
+SC_API int sc_stream_encryptor_new(const sc_key *k, const uint8_t *aad, size_t aad_len,
+                                   const sc_stream_options *options, sc_stream_encryptor **out);
+SC_API void sc_stream_encryptor_free(sc_stream_encryptor *e);
+/* Chunk size in bytes chosen for this stream (a power of two). */
+SC_API size_t sc_stream_encryptor_chunk_size(const sc_stream_encryptor *e);
+
+/* Consumes input and produces output records. *consumed <= in_len says how much input was taken;
+ * call again with the rest. out_cap must be at least SC_STREAM_HEADER_LEN + SC_STREAM_RECORD_MAX(
+ * chunk_log2); a bigger buffer lets several chunks be sealed in parallel (automatic, up to 8
+ * workers). The first call that produces output starts with the header. Output may be empty while
+ * data is buffered. On any error the object becomes unusable and the same error is returned. */
+SC_API int sc_stream_encrypt_update(sc_stream_encryptor *e, const uint8_t *in, size_t in_len,
+                                    size_t *consumed, uint8_t *out, size_t out_cap, size_t *out_len);
+/* Seals the remaining data as the final chunk (an empty stream gets one empty final chunk). Same
+ * out_cap rule. After SC_OK the stream is complete and the object accepts nothing more. */
+SC_API int sc_stream_encrypt_finish(sc_stream_encryptor *e, uint8_t *out, size_t out_cap,
+                                    size_t *out_len);
+
+/* The sc_key must stay valid (not freed) until the decryptor is freed; the encryptor copies what it needs. */
+SC_API int sc_stream_decryptor_new(const sc_key *k, const uint8_t *aad, size_t aad_len,
+                                   const sc_stream_options *options, sc_stream_decryptor **out);
+/* Resumes at a record boundary: header is the SC_STREAM_HEADER_LEN bytes the stream started with;
+ * the next input byte is the first byte of the record with index next_index (see
+ * sc_stream_decrypt_position). Each later record is still authenticated for its own index; the
+ * skipped records are not re-verified. Resume exists for decryption only: re-encrypting a chunk
+ * index with different data would reuse a (key, position) pair, so there is no encryptor resume. */
+SC_API int sc_stream_decryptor_resume(const sc_key *k, const uint8_t *aad, size_t aad_len,
+                                      const uint8_t *header, size_t header_len, uint32_t next_index,
+                                      const sc_stream_options *options, sc_stream_decryptor **out);
+SC_API void sc_stream_decryptor_free(sc_stream_decryptor *d);
+/* Chunk size in bytes; 0 until the header has been read. out_cap of decrypt_update must be at least
+ * this (more allows parallel opening of several chunks). */
+SC_API size_t sc_stream_decryptor_chunk_size(const sc_stream_decryptor *d);
+SC_API int sc_stream_decrypt_update(sc_stream_decryptor *d, const uint8_t *in, size_t in_len,
+                                    size_t *consumed, uint8_t *out, size_t out_cap, size_t *out_len);
+/* SC_OK only if the header and the final chunk were seen and nothing is left over; otherwise
+ * SC_ERR_TRUNCATED (or the earlier sticky error). */
+SC_API int sc_stream_decrypt_finish(sc_stream_decryptor *d);
+/* At a record boundary (no partial record buffered): *next_index is the index of the next record and
+ * *offset the number of input bytes this decryptor has consumed so far. SC_ERR_BAD_ARGUMENT when a
+ * partial record is buffered. */
+SC_API int sc_stream_decrypt_position(const sc_stream_decryptor *d, uint32_t *next_index,
+                                      uint64_t *offset);
+
 #ifdef __cplusplus
 }
 #endif

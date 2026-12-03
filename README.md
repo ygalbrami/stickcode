@@ -6,7 +6,7 @@
 **StickCode** is a commercial Node.js compression and encryption engine. It combines Brotli, AES-256-GCM, integrity verification, and streaming into one API — for JSON exports, SQL dumps, logs, backups, and binary assets.
 
 > **Two products, multiple distribution channels.** The **Node.js engine** (`stickcode` on npm), the **iOS SDK** and the **Android SDK** (binary release assets,
-> see [ios/README.md](ios/README.md)) are versioned and installed separately; the current SDK release candidate is **6.2.1**.
+> see [ios/README.md](ios/README.md)) are versioned and installed separately; the current SDK release candidate is **6.3.0**.
 >
 > **This repository is a product showcase.**
 > It contains documentation, examples, benchmark reports, release history, and the [obfuscated runtime build](dist/) for transparency.
@@ -34,20 +34,20 @@ The [`dist/`](dist/) folder holds the exact obfuscated, integrity-signed JS file
 Binary-only SDK for iOS 13+ (device arm64; simulator arm64/x86_64) via **Swift Package Manager** or **CocoaPods**, with a
 Swift API (`import StickCode`), an Objective-C/C module (`@import StickCodeCore;`), an optional Keychain key vault and a privacy
 manifest. Installation, checksums and the known limitations are in **[ios/README.md](ios/README.md)**. The binaries are attached to
-the GitHub Release `v6.2.1` (not stored in git); the implementation source stays proprietary.
+the GitHub Release `v6.3.0` (not stored in git); the implementation source stays proprietary.
 
-**Android 6.2.1:** the verified release candidate AAR is [`StickCode-6.2.1.aar`](https://github.com/ygalbrami/stickcode/releases/download/v6.2.1/StickCode-6.2.1.aar), pending publication. The intended Maven coordinate is `io.github.ygalbrami:stickcode-android:6.2.1`:
+**Android 6.3.0:** the verified release candidate AAR is [`StickCode-6.3.0.aar`](https://github.com/ygalbrami/stickcode/releases/download/v6.3.0/StickCode-6.3.0.aar), pending publication. The intended Maven coordinate is `io.github.ygalbrami:stickcode-android:6.3.0`:
 
 ```gradle
 repositories { mavenCentral() }
-dependencies { implementation("io.github.ygalbrami:stickcode-android:6.2.1") }
+dependencies { implementation("io.github.ygalbrami:stickcode-android:6.3.0") }
 ```
 
 The artifact contains JNI and the shared SC2 engine for `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`; all tested native segments are 16KB-aligned. The Android Java API is under `com.stickcode.core`.
 
 **Mobile examples:** [examples/mobile/](examples/mobile/) — [Swift Package Manager](examples/mobile/ios-swiftpm/), [CocoaPods](examples/mobile/ios-cocoapods/) (Swift + Objective-C) and the Android integration materials.
 
-**Current version:** Node.js package `stickcode` on npm = `6.2.2` ([`VERSION`](VERSION)); mobile SDK release candidate = `6.2.1` ([`ios/VERSION`](ios/VERSION)). The Node examples in [examples/](examples/) do not apply to mobile.
+**Current version:** Node.js package `stickcode` = `6.3.0` ([`VERSION`](VERSION); npm publication pending, npm latest is currently 6.2.2); mobile SDK = `6.3.0` ([`ios/VERSION`](ios/VERSION)). The Node examples in [examples/](examples/) do not apply to mobile.
 
 ---
 
@@ -384,7 +384,8 @@ Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 | Version | GitHub | npm |
 |---------|--------|-----|
-| **6.2.2** (latest) | GitHub release pending | `npm install stickcode@6.2.2` |
+| **6.3.0** (latest) | [v6.3.0](https://github.com/ygalbrami/stickcode/releases/tag/v6.3.0) | `npm install stickcode@6.3.0` (npm publication pending; npm latest is 6.2.2) |
+| 6.2.2 | not published as a GitHub release | `npm install stickcode@6.2.2` |
 | 6.0.19 | [v6.0.19](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.19) | `npm install stickcode@6.0.19` |
 | 6.0.18 | [v6.0.18](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.18) | `npm install stickcode@6.0.18` |
 | 6.0.5 | [v6.0.5](https://github.com/ygalbrami/stickcode/releases/tag/v6.0.5) | `npm install stickcode@6.0.5` |

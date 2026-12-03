@@ -1,6 +1,6 @@
 {
   "name": "stickcode-showcase",
-  "version": "6.2.2",
+  "version": "6.3.0",
   "private": true,
   "description": "StickCode public showcase: Node.js docs, examples and benchmarks (engine via npm). The iOS SDK is distributed as GitHub Release assets, see ios/README.md",
   "scripts": {
@@ -11,7 +11,7 @@
     "example:csv": "node examples/csv-transpose.js"
   },
   "dependencies": {
-    "stickcode": "^6.2.2"
+    "stickcode": "^6.3.0"
   },
   "engines": {
     "node": ">=18"
