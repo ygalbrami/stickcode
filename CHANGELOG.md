@@ -17,6 +17,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Unchanged
 - Existing SC2 messages and the legacy stream keep decrypting; the one-shot `encrypt` limit stays 256 MiB (`ERR_STICKCODE_INPUT_TOO_LARGE`). Public C ABI v1 only gains the `sc_stream_*` functions.
 
+### Release status
+- npm `stickcode@6.3.0` and GitHub release `v6.3.0` are published; Maven Central and the CocoaPods trunk are not yet.
+
 ### Practical limits (no claim of unlimited size)
 - One-shot: 256 MiB. Larger data: SC2S, at most 2^32 chunks per stream, plus storage, filesystem and platform limits.
 - Android devices were exercised on arm64-v8a only (other ABIs are build- and symbol-audited). Gradle `connectedDebugAndroidTest` could not install on the test phone (`INSTALL_FAILED_VERIFICATION_FAILURE`, a device package-verifier policy); the same APK installed with `adb install -t` and the instrumentation suite passed there. The Gradle install task is not claimed as passed.
