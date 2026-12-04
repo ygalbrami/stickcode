@@ -143,7 +143,7 @@ Publication status of `6.1.0` (2026-11-30): merged to `main` (`1f357cb`), tag `v
 `StickCodeKeychain.xcframework.zip`, `SHA256SUMS`). Verified from the public URLs: downloaded zips match `SHA256SUMS`, `Package.swift` checksums and the podspec sha256;
 `pod spec lint` of the live `StickCode.podspec`; the examples in `examples/mobile/` (SwiftPM resolved from the tag, CocoaPods installed from the live podspecs).
 
-Not done yet: CocoaPods Trunk. Strict `pod spec lint` (no `--allow-warnings`) passes for `StickCode.podspec` against the live assets and for `StickCodeKeychain.podspec` in the bundle layout; the names are free. It needs a Trunk session, i.e. the owner runs `pod trunk register <email> 'Ygal Brami' --description='StickCode release'` once and clicks the emailed link; then
+Not possible: CocoaPods Trunk (read-only since 2 December 2026; push rejected for 6.3.0 after a passing strict lint). Strict `pod spec lint` (no `--allow-warnings`) passes for `StickCode.podspec` against the live assets and for `StickCodeKeychain.podspec` in the bundle layout; the names are free. It needs a Trunk session, i.e. the owner runs `pod trunk register <email> 'Ygal Brami' --description='StickCode release'` once and clicks the emailed link; then
 `pod trunk push ios/StickCode.podspec` followed by `pod trunk push ios/StickCodeKeychain.podspec` (the Keychain pod can only be linted after `StickCode` is on Trunk).
 Names `StickCode`, `StickCodeKeychain` and `StickCodeCore` were free on Trunk when checked.
 

@@ -29,7 +29,7 @@ Xcode → *File ▸ Add Package Dependencies…* → `https://github.com/ygalbra
 ```
 
 ### CocoaPods
-Until the pods are on CocoaPods Trunk, point at the podspecs of the tag:
+CocoaPods Trunk became read-only on 2 December 2026 and accepts no new podspecs (6.1.0 remains there), so point at the podspecs of the tag:
 ```ruby
 platform :ios, '13.0'
 target 'MyApp' do
@@ -38,7 +38,7 @@ target 'MyApp' do
   pod 'StickCodeKeychain', :podspec => 'https://raw.githubusercontent.com/ygalbrami/stickcode/v6.3.0/ios/StickCodeKeychain.podspec'
 end
 ```
-After a Trunk release this becomes `pod 'StickCode', '6.3.0'`.
+Swift Package Manager (above) is the other supported path.
 
 ## Use
 ```swift
@@ -97,7 +97,7 @@ swift package compute-checksum StickCodeCore.xcframework.zip     # equals the ch
 | SC2 format freeze | **Not frozen** — disclosed above; a project decision, not a distribution step |
 | Privacy manifest reason `C617.1` | **Owner-approved**; the only remaining check is Apple's own Privacy Report / TestFlight validation of an app that embeds the SDK (needs an Apple Developer account) |
 | Apple signing, App Store, TestFlight | **Not required to distribute the SDK**; they apply to the app that integrates it |
-| CocoaPods Trunk (`pod 'StickCode', '6.3.0'` without a `:podspec`) | **Pending** — needs a Trunk session registered by the owner; use the `:podspec` form shown above until then |
+| CocoaPods Trunk (`pod 'StickCode', '6.3.0'` without a `:podspec`) | **Not available** — Trunk is read-only since 2 December 2026 (the 6.3.0 podspecs passed a strict lint but cannot be pushed); use the `:podspec` form or SwiftPM |
 | Android | No public artifact yet |
 
 ## Build provenance
