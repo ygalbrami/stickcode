@@ -36,7 +36,7 @@ Swift API (`import StickCode`), an Objective-C/C module (`@import StickCodeCore;
 manifest. Installation, checksums and the known limitations are in **[ios/README.md](ios/README.md)**. The binaries are attached to
 the GitHub Release `v6.3.0` (not stored in git); the implementation source stays proprietary.
 
-**Android 6.3.0:** the verified release candidate AAR is [`StickCode-6.3.0.aar`](https://github.com/ygalbrami/stickcode/releases/download/v6.3.0/StickCode-6.3.0.aar), pending publication. The intended Maven coordinate is `io.github.ygalbrami:stickcode-android:6.3.0`:
+**Android 6.3.0:** the AAR is [`StickCode-6.3.0.aar`](https://github.com/ygalbrami/stickcode/releases/download/v6.3.0/StickCode-6.3.0.aar). Maven Central coordinate: `io.github.ygalbrami:stickcode-android:6.3.0`:
 
 ```gradle
 repositories { mavenCentral() }

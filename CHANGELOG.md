@@ -18,7 +18,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Existing SC2 messages and the legacy stream keep decrypting; the one-shot `encrypt` limit stays 256 MiB (`ERR_STICKCODE_INPUT_TOO_LARGE`). Public C ABI v1 only gains the `sc_stream_*` functions.
 
 ### Release status
-- npm `stickcode@6.3.0` and GitHub release `v6.3.0` are published; CocoaPods Trunk is read-only since 2 December 2026, so iOS installs via SwiftPM or the tag's `:podspec` URL.
+- npm `stickcode@6.3.0`, GitHub release `v6.3.0` and Maven Central `io.github.ygalbrami:stickcode-android:6.3.0` are published; CocoaPods Trunk is read-only since 2 December 2026, so iOS installs via SwiftPM or the tag's `:podspec` URL.
 
 ### Practical limits (no claim of unlimited size)
 - One-shot: 256 MiB. Larger data: SC2S, at most 2^32 chunks per stream, plus storage, filesystem and platform limits.
