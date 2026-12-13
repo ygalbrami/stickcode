@@ -57,6 +57,25 @@ sudo cp LIC-2026-HDKLS_FreeNbuy.lic /etc/stickcode/
 
 Add `*.lic` to `.gitignore` in project directories.
 
+### Treat the `.lic` file like a private key
+
+Since **6.3.2**, the licensed AES-256 key is derived only from the `.lic` file's own content —
+not from `machineId` or anything device-specific. Anyone who obtains a copy of your `.lic` file,
+and can also complete device activation against the real server (a free seat under your
+`maxDevices` limit), can decrypt **every** `.scnp` file ever encrypted under that license on
+**any** machine, not just one compromised machine. Recommendations:
+
+- `chmod 600` the `.lic` file itself and `chmod 700` its containing folder, whichever of the
+  search paths above you use.
+- Never commit it to git (even a private repo), or paste it unencrypted into a ticket, email or
+  chat message — send it through a secrets manager or an already-encrypted channel.
+- In CI/CD and containers, mount it from a secrets store at deploy/runtime via
+  `STICKCODE_LICENSE_FILE` rather than `COPY`-ing or baking it into an image layer or build
+  artifact.
+- If a `.lic` file is ever exposed, treat it like a leaked private key: contact the vendor to
+  revoke/deactivate the affected devices and reissue a new license, then re-encrypt any data that
+  must stay confidential under the new one.
+
 ### Application code
 
 ```javascript
@@ -101,7 +120,7 @@ rm -f node_modules/stickcode/.device_registry
 npx stick enc data.json --license ./your-license.lic
 ```
 
-**Security (6.0.5+):** the CLI has **no default encryption key**. Use `--license` / `STICKCODE_LICENSE_FILE` in production, or `--key` for development only.
+**Security (6.0.5+):** the CLI has **no default encryption key**. Use `--license` / `STICKCODE_LICENSE_FILE` in production, or `--key` for development only. See [CHANGELOG.md](../CHANGELOG.md) for the 6.3.1 (security fix) and 6.3.2 (machine-independent key) breaking changes to licensed-mode key derivation.
 
 See [examples/license-init.js](../examples/license-init.js).
 
@@ -138,7 +157,7 @@ npm list stickcode      # verify installed version
 | `"stickcode": "^6.0.14"` | Yes |
 | `"stickcode": "6.0.14"` | No — locked until you change package.json |
 
-License (`.lic`), device registry, and existing `.scnp` archives remain valid after update within 6.x.
+License (`.lic`) and device registry are unaffected by ordinary updates. **Existing `.scnp` archives are the exception that matters:** they remain decryptable across updates *except* at the breaking key-derivation changes 6.0.5, 6.3.1, and 6.3.2 — a file encrypted under an older formula needs that same older version to decrypt it, before you can re-encrypt it under the new one. See [CHANGELOG.md](../CHANGELOG.md).
 
 ---
 

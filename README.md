@@ -83,6 +83,14 @@ const plain = stickcode.decrypt(packed);
 
 No raw key ever appears in application code — the AES key is derived from your activated license. **Published npm builds require a commercial license**: passing a raw 32-byte key to `encrypt()`/`decrypt()` is disabled outside of development source builds.
 
+> **Treat your `.lic` file like a private key.** Since 6.3.2, the AES key is derived only from the
+> license file's own content, so anyone with a copy of it (plus a free device-activation seat) can
+> decrypt every file ever encrypted under that license, on any machine — not just one compromised
+> machine. `chmod 600` the file and `700` its folder, never commit it to git or paste it into a
+> ticket/chat unencrypted, and inject it via a secrets manager in CI/containers rather than baking
+> it into an image. See [docs/installation.md](docs/installation.md#commercial-license-setup) for
+> full placement and permission guidance.
+
 CLI:
 
 ```bash
