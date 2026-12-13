@@ -7,6 +7,24 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [6.3.2] — Licensed key derivation: one license file, any of your machines (breaking), 2026-12-13
+
+### Changed
+- A licensed install's AES-256 key is now derived only from the customer's license file itself, not from the activating device. **One license file can now be copied to any number of the customer's own machines and all of them will decrypt the same data.** Previously, two machines activated under the same license derived different keys, so a file encrypted on one machine could not be decrypted on another even with the correct license.
+- Device activation (and your seat limit) still controls which machines may run the SDK at all — it no longer affects which key results.
+
+### Security
+- **Breaking, like the 6.0.5 and 6.3.1 key-derivation changes below.** A `.scnp` file encrypted under 6.3.1 or earlier cannot be decrypted under 6.3.2 without first decrypting it under the version it was encrypted with.
+- Customers who need cross-machine decryption of already-encrypted data should contact the vendor before upgrading in place.
+
+## [6.3.1] — Security fix: licensed key derivation hardened against a leftover local cache (breaking), 2026-12-13
+
+### Security
+- **Fixed:** in licensed mode, the AES-256 key could, under certain conditions, be reconstructed from a stale local device-activation cache alone, without the license file being present at the time. The key derivation now requires the license file's own cryptographic signature on every use, which is never written to that local cache — so a leftover cache by itself is no longer sufficient to decrypt.
+- **Breaking, like 6.0.5:** this changes the derived key relative to 6.3.0. A `.scnp` file encrypted under 6.3.0 or earlier cannot be decrypted under 6.3.1 without first decrypting it under the version it was encrypted with.
+- Ciphertext-only security (AES-256-GCM with no key material available to an attacker) was reviewed and remains sound; this fix addresses only the local-cache scenario above.
+- We recommend all licensed customers upgrade to 6.3.2 (which also supersedes this key-derivation formula — see above) and re-encrypt any data that must remain accessible across an upgrade. Contact the vendor with questions about a specific deployment.
+
 ## [6.3.0] — SC2S streaming API (backward-compatible minor), 2026-12-04
 
 ### Added
